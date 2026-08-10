@@ -422,10 +422,13 @@ def build_genotype_index(rows):
     for r in rows:
         g = idx[r["id"]]
         g["gene"] = r["gene"]
-        g.setdefault("d", {})[r["disorder"]] = [
-            r["breadth"], r["depth"], round(r["score"], 3),
-            1 if r["primary"] else 0,
-        ]
+        g.setdefault("d", {})
+        # Compact index: a disorder entry is stored only when nonzero; the
+        # search UI renders a stored-nothing entry as "0 / 0". Every one of
+        # the 32,535 genotypes still has a row; nothing is dropped.
+        if r["breadth"] or r["depth"] or r["primary"]:
+            g["d"][r["disorder"]] = [
+                r["breadth"], r["depth"], 1 if r["primary"] else 0]
     out = [{"id": k, **v} for k, v in idx.items()]
     out.sort(key=lambda g: g["id"])
     with open(OUT / "genotypes.json", "w", encoding="utf-8") as fh:

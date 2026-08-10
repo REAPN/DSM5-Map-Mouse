@@ -522,8 +522,8 @@ curated lists; the curated label lists themselves are pairwise disjoint.</p>
   function row(g) {{
     var cells = FULLD.map(function (d) {{
       var v = g.d[d];
-      if (!v) return "<td></td>";
-      var cur = v[3] ? ' <span class="chip cur">curated</span>' : "";
+      if (!v) return '<td class="num">0 / 0</td>';
+      var cur = v[2] ? ' <span class="chip cur">curated</span>' : "";
       return '<td class="num">' + v[0] + " / " + v[1] + cur + "</td>";
     }}).join("");
     return "<tr><td class=\\"mono\\"><a href=\\"https://www.informatics.jax.org/accession/"
