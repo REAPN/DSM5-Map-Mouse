@@ -1,0 +1,593 @@
+#!/usr/bin/env python3
+"""Render public/*.html from public/data/*.json. Called by build.py.
+
+All copy on the site is authored here. Rules honored:
+  5.1 absence of an annotation is not absence of a phenotype, on every page
+  5.2 no ranking without its resolution
+  5.3 keyed on genotype (allele), never on gene, and the site says why
+  5.4 annotations, not experiments
+  5.5 no DSM-5-TR verbatim text; labels and paraphrases only
+ASCII hyphen only; no dash-family characters anywhere in this file.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+DATA = ROOT / "public" / "data"
+PUB = ROOT / "public"
+
+# Project palette, from deck_assets/style.py (authoritative).
+INK = "#141210"; SEC = "#3a3630"; SURF = "#fbfaf8"; PANEL = "#ffffff"
+HAIR = "#8a847a"; FLAT = "#f0eee8"
+FV = "#0f6470"; FV_L = "#d9ecef"; FV_E = "#66b0ba"
+ALERT = "#9d2235"; ALERT_L = "#f7e2e5"
+ROUTE = "#a15c00"; ROUTE_L = "#fbeed6"
+
+FULL = ["ASD", "SCZ", "ID", "NCD", "MDD"]
+CRIT_ONLY = ["OCD", "PTSD"]
+ORDER = FULL + CRIT_ONLY
+
+ABSENCE_NOTE = (
+    "Absence of an annotation is not absence of a phenotype. A criterion "
+    "shown at zero means the catalogue of curated MGI annotations carries no "
+    "admitted mouse term for it, not that no mouse shows the behaviour. A "
+    "low score is never evidence against a mouse line."
+)
+
+ALLELE_NOTE = (
+    "Face validity is a property of an allele, not a gene. Among curated "
+    "genes with three or more scored alleles, roughly nine in ten have one "
+    "allele indistinguishable from background while another scores. Pten "
+    "alone has 99 catalogued alleles running from five evidenced criteria "
+    "to zero. Every answer on this site is therefore keyed on the MGI "
+    "genotype; a gene search returns each allele separately."
+)
+
+DISPLAY_CAP = 25
+
+
+def esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;"))
+
+
+def css():
+    return f"""
+:root {{
+  --ink: {INK}; --sec: {SEC}; --surf: {SURF}; --panel: {PANEL};
+  --hair: {HAIR}; --flat: {FLAT};
+  --fv: {FV}; --fv-l: {FV_L}; --fv-e: {FV_E};
+  --alert: {ALERT}; --alert-l: {ALERT_L};
+  --route: {ROUTE}; --route-l: {ROUTE_L};
+}}
+* {{ box-sizing: border-box; }}
+body {{
+  margin: 0; background: var(--surf); color: var(--ink);
+  font: 16px/1.55 "Source Serif 4", Georgia, "Times New Roman", serif;
+}}
+a {{ color: var(--fv); }}
+code, .mono {{ font-family: "SF Mono", "Cascadia Code", Consolas, monospace; font-size: 0.86em; }}
+.wrap {{ max-width: 1060px; margin: 0 auto; padding: 0 20px; }}
+header.site {{ border-bottom: 3px solid var(--ink); background: var(--panel); }}
+header.site .wrap {{ display: flex; align-items: baseline; gap: 18px; padding: 14px 20px; flex-wrap: wrap; }}
+.brand {{ font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em; text-decoration: none; color: var(--ink); }}
+.brand b {{ color: var(--fv); }}
+nav.d a {{ text-decoration: none; color: var(--sec); margin-right: 10px; font-size: 0.92rem; }}
+nav.d a.on {{ color: var(--fv); font-weight: 700; border-bottom: 2px solid var(--fv); }}
+nav.d a.thin {{ color: var(--route); }}
+h1 {{ font-size: 1.7rem; margin: 26px 0 4px; }}
+h2 {{ font-size: 1.2rem; margin: 34px 0 10px; border-bottom: 1px solid var(--hair); padding-bottom: 5px; }}
+h3 {{ font-size: 1.02rem; margin: 20px 0 8px; }}
+.kicker {{ color: var(--sec); font-size: 0.92rem; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 26px; }}
+.lede {{ font-size: 1.04rem; color: var(--sec); max-width: 760px; }}
+.notice {{ border-left: 4px solid var(--fv); background: var(--fv-l); padding: 10px 14px; margin: 18px 0; font-size: 0.95rem; }}
+.notice.alert {{ border-color: var(--alert); background: var(--alert-l); }}
+.notice.route {{ border-color: var(--route); background: var(--route-l); }}
+.tiles {{ display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }}
+.tile {{ background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 10px 16px; min-width: 150px; }}
+.tile .n {{ font-size: 1.5rem; font-weight: 700; color: var(--fv); }}
+.tile .n.warm {{ color: var(--route); }}
+.tile .l {{ font-size: 0.82rem; color: var(--sec); }}
+table {{ border-collapse: collapse; width: 100%; background: var(--panel); font-size: 0.92rem; }}
+th {{ text-align: left; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sec); border-bottom: 2px solid var(--ink); padding: 7px 9px; }}
+td {{ border-bottom: 1px solid var(--flat); padding: 7px 9px; vertical-align: top; }}
+tr:hover td {{ background: var(--fv-l); }}
+.num {{ text-align: right; font-variant-numeric: tabular-nums; }}
+.bar {{ height: 9px; border-radius: 4px; background: var(--fv-e); min-width: 2px; display: inline-block; vertical-align: middle; }}
+.bar.res {{ background: var(--fv); }}
+.barbox {{ width: 170px; }}
+.barrow {{ display: flex; align-items: center; gap: 6px; margin: 1px 0; }}
+.barrow .cap {{ font-size: 0.78rem; color: var(--sec); min-width: 86px; font-variant-numeric: tabular-nums; }}
+.chip {{ display: inline-block; border-radius: 4px; padding: 1px 8px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; }}
+.chip.ok {{ background: var(--fv-l); color: var(--fv); }}
+.chip.zero {{ background: var(--alert-l); color: var(--alert); }}
+.chip.gap {{ background: var(--route-l); color: var(--route); }}
+.chip.struct {{ background: var(--flat); color: var(--sec); }}
+.chip.cur {{ background: var(--fv); color: var(--panel); }}
+.mp {{ display: inline-block; background: var(--flat); border-radius: 4px; padding: 1px 7px; margin: 2px 3px 2px 0; font-size: 0.8rem; color: var(--sec); }}
+.mp b {{ color: var(--fv); font-weight: 600; }}
+details {{ background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; margin: 10px 0; }}
+details summary {{ cursor: pointer; padding: 10px 14px; font-weight: 600; }}
+details .inner {{ padding: 4px 14px 14px; }}
+.zero-row {{ border-left: 4px solid var(--alert); background: var(--panel); padding: 10px 14px; margin: 10px 0; }}
+.gap-row {{ border-left: 4px solid var(--route); background: var(--panel); padding: 10px 14px; margin: 10px 0; }}
+.zero-row b {{ color: var(--alert); }}
+.gap-row b {{ color: var(--route); }}
+.cards {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin: 20px 0; }}
+.card {{ background: var(--panel); border: 1px solid var(--hair); border-radius: 8px; padding: 14px 16px; text-decoration: none; color: var(--ink); display: block; }}
+.card:hover {{ border-color: var(--fv); }}
+.card h3 {{ margin: 0 0 2px; color: var(--fv); }}
+.card .sub {{ color: var(--sec); font-size: 0.85rem; }}
+.card .row {{ font-size: 0.88rem; margin-top: 8px; }}
+.card.thin h3 {{ color: var(--route); }}
+footer {{ margin-top: 50px; border-top: 1px solid var(--hair); padding: 18px 0 40px; color: var(--sec); font-size: 0.85rem; }}
+input.search {{ width: 100%; max-width: 430px; font: inherit; padding: 9px 12px; border: 1px solid var(--hair); border-radius: 6px; background: var(--panel); }}
+#searchout {{ margin-top: 12px; }}
+.small {{ font-size: 0.85rem; color: var(--sec); }}
+.legend span {{ margin-right: 16px; font-size: 0.85rem; color: var(--sec); }}
+.dot {{ display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: baseline; }}
+"""
+
+
+def nav(active=None):
+    links = ['<a href="/" class="%s">Overview</a>' % ("on" if active == "index" else "")]
+    for d in ORDER:
+        data = json.loads((DATA / f"{d}.json").read_text())
+        cls = []
+        if active == d:
+            cls.append("on")
+        if d in CRIT_ONLY:
+            cls.append("thin")
+        links.append(
+            f'<a href="/disorder/{data["slug"]}" class="{" ".join(cls)}">{d}</a>')
+    return ('<header class="site"><div class="wrap">'
+            '<a class="brand" href="/">DSM-5 <b>Mouse Map</b>'
+            '<span class="small"> mappability catalogue</span></a>'
+            '<nav class="d">' + "".join(links) + "</nav></div></header>")
+
+
+def page(title, body, active=None):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+{nav(active)}
+<main class="wrap">
+{body}
+</main>
+<footer><div class="wrap">
+<p>Every number on this site re-derives from the run of record by
+<code>build.py</code> in the repository. Genotype run of record:
+<code>genotype_face_validity_seco_criterion_strictonly_prev25_span1_k4_a2floor_ncdB_constructfiltered.tsv</code>.
+Mouse phenotype vocabulary: Mammalian Phenotype Ontology. Human anchors: Human Phenotype Ontology.
+Human and mouse phenotype labels on this site are quoted from those two open
+ontologies, each shown with its term id; they are not quotations of any
+diagnostic manual.
+Criterion labels on this site are paraphrases; no DSM-5-TR text is reproduced.
+This resource makes no comparative claim against any other model-ranking method.</p>
+<p>{ABSENCE_NOTE}</p>
+</div></footer>
+</body>
+</html>"""
+
+
+def barpair(cov, res, maxv):
+    wc = max(2, round(160 * cov / maxv)) if cov else 0
+    wr = max(2, round(160 * res / maxv)) if res else 0
+    rows = []
+    rows.append(
+        f'<div class="barrow"><span class="cap">{cov:,} coverage</span>'
+        + (f'<span class="bar" style="width:{wc}px"></span>' if cov else "")
+        + "</div>")
+    rows.append(
+        f'<div class="barrow"><span class="cap">{res:,} resolution</span>'
+        + (f'<span class="bar res" style="width:{wr}px"></span>' if res else "")
+        + "</div>")
+    return f'<div class="barbox">{"".join(rows)}</div>'
+
+
+def render_full_disorder(d):
+    data = json.loads((DATA / f"{d}.json").read_text())
+    name, slug = data["name"], data["slug"]
+    scored = [c for c in data["criteria"] if c["kind"] == "scored"]
+    structural = [c for c in data["criteria"] if c["kind"] == "structural"]
+    maxcov = max([c["coverage"] for c in scored] + [1])
+
+    zeros = [c for c in scored if c.get("zero_kind")]
+    gaps = [c for c in scored if c.get("gap_note")]
+
+    body = [f'<p class="kicker">{d}</p><h1>{esc(name)}</h1>']
+    body.append(
+        f'<p class="lede">Which diagnostic criteria of {esc(name.lower())} can be '
+        'modelled in a mouse at all, which MGI genotypes come closest to each '
+        'criterion, and what limitation is attached to each answer. '
+        'This page is a scope statement, not a leaderboard.</p>')
+
+    body.append('<div class="tiles">'
+        f'<div class="tile"><div class="n">{data["pool"]:,}</div><div class="l">MGI genotypes scored</div></div>'
+        f'<div class="tile"><div class="n">{data["coverage"]:,}</div><div class="l">evidence any criterion at coverage</div></div>'
+        f'<div class="tile"><div class="n">{data["resolution"]:,}</div><div class="l">evidence any criterion at resolution</div></div>'
+        f'<div class="tile"><div class="n warm">{data["curated"]:,}</div><div class="l">genotypes on the curated {d} list</div></div>'
+        '</div>')
+
+    if d == "MDD":
+        body.append('<div class="notice route"><b>Small curated denominator.</b> '
+            'Only 7 genotypes sit on the curated depression list, by far the '
+            'smallest of the five disorders. Curated-list statements on this '
+            'page divide by 7 and should be read accordingly.</div>')
+
+    body.append(f'<div class="notice">{ABSENCE_NOTE}</div>')
+
+    # ladder
+    body.append('<h2>The criterion ladder</h2>')
+    body.append('<p class="small legend">'
+        f'<span><span class="dot" style="background:{FV_E}"></span>coverage: '
+        'genotype carries an admitted mouse term for the criterion</span>'
+        f'<span><span class="dot" style="background:{FV}"></span>resolution: '
+        'the match additionally survives the stricter specificity bar</span>'
+        '</p>'
+        '<p class="small">Coverage and resolution are different claims and are '
+        'always shown together. Bar length is relative to the largest criterion '
+        'pool on this page.</p>')
+    rows = []
+    for c in scored:
+        if c.get("zero_kind"):
+            status = '<span class="chip zero">no admitted analog</span>'
+        elif c.get("gap_note"):
+            status = '<span class="chip ok">evidenced</span> <span class="chip gap">curation gap</span>'
+        else:
+            status = '<span class="chip ok">evidenced</span>'
+        rows.append(
+            "<tr>"
+            f'<td class="mono">{esc(c["short"])}</td>'
+            f'<td><b>{esc(c["label"])}</b><br><span class="small">{esc(c["gloss"])}</span></td>'
+            f'<td>{barpair(c["coverage"], c["resolution"], maxcov)}</td>'
+            f'<td class="num">{c["curated_with"]:,} of {data["curated"]}</td>'
+            f"<td>{status}</td>"
+            "</tr>")
+    for c in structural:
+        rows.append(
+            "<tr>"
+            f'<td class="mono">{esc(c["short"])}</td>'
+            f'<td><b>{esc(c["label"])}</b></td>'
+            '<td><span class="small">not genotype-scored</span></td>'
+            '<td class="num"></td>'
+            '<td><span class="chip struct">structural criterion</span></td>'
+            "</tr>")
+    body.append('<table><thead><tr><th></th><th>Criterion</th>'
+                '<th>Genotypes, of 32,535</th><th>Curated models with it</th>'
+                '<th>Status</th></tr></thead><tbody>'
+                + "".join(rows) + "</tbody></table>")
+    if structural:
+        body.append('<p class="small">Structural criteria (onset, duration, '
+            'impairment, exclusion) are properties of a clinical course, not of '
+            'a phenotype annotation, and the genotype run does not score them.</p>')
+
+    # unreachable
+    if zeros:
+        body.append('<h2>Criteria this catalogue cannot reach, and why</h2>')
+        body.append('<p>These rows are the reason this site exists. Each is a '
+            'statement about the admitted annotation vocabulary, made under the '
+            'rule that absence of an annotation is not absence of a phenotype.</p>')
+        for c in zeros:
+            body.append(f'<div class="zero-row"><b>{esc(c["short"])} '
+                f'{esc(c["label"])}: 0 of 32,535 genotypes.</b> '
+                f'{esc(c["zero_note"])}</div>')
+
+    # curation gaps
+    if gaps:
+        body.append('<h2>Curation gaps, which are a different thing</h2>')
+        body.append('<p>Here the mouse vocabulary exists and the catalogue uses '
+            'it, but no genotype on the curated disorder list carries it. The '
+            'catalogue carries no such term for those lines; this does not say '
+            'no such assay was ever run.</p>')
+        for c in gaps:
+            body.append(f'<div class="gap-row"><b>{esc(c["short"])} '
+                f'{esc(c["label"])}.</b> {esc(c["gap_note"])}</div>')
+
+    # drill-down
+    body.append('<h2>Closest genotypes, by criterion</h2>')
+    body.append(f'<p class="small">Tables show the top {DISPLAY_CAP} genotypes '
+        'by score among those evidencing the criterion at coverage; the count '
+        'above each table states how many are not shown. The complete ranked '
+        f'list for every criterion is in <a href="/data/{d}.json">the JSON '
+        'export</a>. Rankings are keyed on genotype, never on gene: '
+        'face validity is a property of an allele.</p>')
+    for c in scored:
+        if c["coverage"] == 0:
+            continue
+        ranked = data["rankings"][c["cid"]]
+        shown = ranked[:DISPLAY_CAP]
+        hidden = len(ranked) - len(shown)
+        trs = []
+        for i, g in enumerate(shown, 1):
+            chips = []
+            if g["curated"]:
+                chips.append('<span class="chip cur">curated</span>')
+            chips.append('<span class="chip ok">resolution</span>'
+                         if g["at_resolution"] else
+                         '<span class="chip gap">coverage only</span>')
+            trs.append("<tr>"
+                f'<td class="num">{i}</td>'
+                f'<td class="mono"><a href="https://www.informatics.jax.org/accession/{esc(g["id"])}">{esc(g["id"])}</a></td>'
+                f'<td><i>{esc(g["gene"])}</i></td>'
+                f'<td class="num">{g["score"]:.3f}</td>'
+                f'<td class="num">{g["breadth"]} / {g["depth"]}</td>'
+                f'<td>{" ".join(chips)}</td>'
+                "</tr>")
+        mp = "".join(f'<span class="mp"><b>{esc(t["id"])}</b> {esc(t["label"])}</span>'
+                     for t in c["mp_terms"])
+        anchors = "".join(f'<span class="mp"><b>{esc(a["hpo"])}</b> {esc(a["label"])}</span>'
+                          for a in c["hpo_anchors"])
+        note = (f'<p class="small">Showing {len(shown)} of {len(ranked)}; '
+                f'{hidden:,} more in the JSON export.</p>' if hidden > 0 else
+                f'<p class="small">All {len(ranked)} genotypes shown.</p>')
+        body.append(f"""<details><summary>{esc(c["short"])} {esc(c["label"])}
+<span class="small">({c["coverage"]:,} at coverage, {c["resolution"]:,} at resolution)</span></summary>
+<div class="inner">
+{note}
+<table><thead><tr><th>#</th><th>MGI genotype</th><th>Gene</th><th>Score</th>
+<th>Criteria evidenced (coverage / resolution)</th><th></th></tr></thead>
+<tbody>{"".join(trs)}</tbody></table>
+<h3>Admitted mouse terms carrying this criterion</h3>
+<p>{mp if mp else '<span class="small">none admitted</span>'}</p>
+<p class="small">A genotype appears above because its MGI annotations include
+at least one of these terms (or an admitted descendant). Per-genotype term
+attribution lives in the MGI annotation record linked from each genotype.</p>
+<h3>Human phenotype anchors for this criterion</h3>
+<p>{anchors if anchors else '<span class="small">none</span>'}</p>
+</div></details>""")
+
+    # limitations
+    body.append('<h2>Limitations attached to every answer on this page</h2>')
+    body.append("<p>" + esc(ABSENCE_NOTE) + "</p>")
+    body.append("<p>" + esc(ALLELE_NOTE) + "</p>")
+    body.append('<p>Scores summarize curated annotations, not experiments. '
+        'A statement that a genotype does not evidence a criterion means the '
+        'annotation record carries no admitted term for it; whether the assay '
+        'was ever run is outside this catalogue. Rankings order genotypes '
+        'within one criterion of one disorder and are not comparable across '
+        'disorders.</p>')
+
+    (PUB / "disorder").mkdir(exist_ok=True)
+    (PUB / "disorder" / f"{slug}.html").write_text(
+        page(f"{name} | DSM-5 Mouse Map", "\n".join(body), active=d))
+    print(f"wrote disorder/{slug}.html")
+
+
+def render_criterion_only(d):
+    data = json.loads((DATA / f"{d}.json").read_text())
+    name, slug = data["name"], data["slug"]
+    body = [f'<p class="kicker">{d}</p><h1>{esc(name)}</h1>']
+    body.append('<div class="notice route"><b>Criterion-level entry only.</b> '
+        f'{d} has been mapped at the criterion level: which symptom '
+        'phenotypes have an admissible mouse analog in principle. No genotype '
+        'run exists for it yet, so this page ranks nothing and names no model. '
+        'Genotype rankings comparable to the five full disorders are future '
+        'work.</div>')
+    body.append(f'<div class="notice">{ABSENCE_NOTE}</div>')
+
+    body.append('<div class="tiles">'
+        f'<div class="tile"><div class="n">{data["n_targets"]}</div><div class="l">human symptom phenotypes screened</div></div>'
+        f'<div class="tile"><div class="n">{data["n_targets_strict"]}</div><div class="l">with at least one strict mouse pairing</div></div>'
+        '</div>')
+
+    body.append('<h2>The criterion ladder</h2>')
+    body.append('<p class="small">Symptom items with their screening verdicts. '
+        '"Strict pairs" counts human-to-mouse term pairings that pass the '
+        'strict eligibility bar; "broad" the permissive bar. An item with no '
+        'admissible pairing is named with the reason.</p>')
+    rows = []
+    for it in data["items"]:
+        hpo = it["hpo"]
+        if it["predicted"] == "not_scored":
+            verdict = '<span class="chip struct">structural, not scored</span>'
+            detail = ""
+        elif it["n_strict"]:
+            verdict = '<span class="chip ok">strict pairing</span>'
+            detail = f'{it["n_strict"]} strict / {it["n_broad"]} broad'
+        elif it["n_strict"] == 0 and it["n_broad"]:
+            verdict = '<span class="chip gap">broad only</span>'
+            detail = f'0 strict / {it["n_broad"]} broad'
+        elif it["n_strict"] == 0:
+            verdict = '<span class="chip zero">no eligible pairing</span>'
+            detail = "0 strict / 0 broad"
+        else:
+            verdict = '<span class="chip zero">no admitted analog</span>'
+            detail = "not screened at pair level"
+        mp = "".join(f'<span class="mp"><b>{esc(t["id"])}</b> {esc(t["label"])}</span>'
+                     for t in it["strict_mp"])
+        rows.append("<tr>"
+            f'<td class="mono">{esc(it["cid"])}</td>'
+            f'<td>{esc(it["phenotype"])}'
+            + (f'<br><span class="small mono">{esc(hpo)} {esc(it["hpo_label"])}</span>' if hpo else "")
+            + "</td>"
+            f'<td>{verdict}<br><span class="small">{detail}</span></td>'
+            f"<td>{mp}</td>"
+            "</tr>")
+    body.append('<table><thead><tr><th>Criterion</th><th>Symptom phenotype</th>'
+                '<th>Verdict</th><th>Strict mouse pairings</th></tr></thead>'
+                '<tbody>' + "".join(rows) + "</tbody></table>")
+
+    if d == "OCD":
+        body.append('<div class="notice route"><b>Caveat.</b> The compulsions '
+            'axis is the well-mapped pole (repetitive and grooming behaviour '
+            'terms). Obsession content and mental compulsions were adjudicated '
+            'as having no organism-level analog: thought content is '
+            'patient-reported. One distress item reaches strict eligibility '
+            'only through a general anxiety proxy term, and should be read as '
+            'such.</div>')
+    if d == "PTSD":
+        body.append('<div class="notice route"><b>Reading this page.</b> '
+            'Cue-locked items (conditioned fear, startle, avoidance of '
+            'trauma-associated stimuli) are the well-mapped pole. Belief '
+            'content items (negative beliefs about self or world, distorted '
+            'self-blame) were adjudicated as having no organism-level analog, '
+            'the same firewall as delusion content in schizophrenia. Note '
+            'that the intrusion item does carry a strict pairing through slow '
+            'extinction of fear memory; the pre-registered expectation that '
+            'it would not map was refuted by the screen.</div>')
+
+    body.append('<h2>All screened human phenotypes</h2>')
+    trs = []
+    for t in data["targets"]:
+        mp = "".join(f'<span class="mp"><b>{esc(x["id"])}</b> {esc(x["label"])}</span>'
+                     for x in t["strict_mp"])
+        trs.append("<tr>"
+            f'<td class="mono">{esc(t["hpo"])}</td>'
+            f'<td>{esc(t["label"])}</td>'
+            f'<td class="num">{t["n_strict"]}</td>'
+            f'<td class="num">{t["n_broad"]}</td>'
+            f"<td>{mp}</td></tr>")
+    body.append(f'<p class="small">All {len(data["targets"])} screened targets '
+                'shown; nothing is truncated. Full detail in '
+                f'<a href="/data/{d}.json">the JSON export</a>.</p>')
+    body.append('<table><thead><tr><th>HPO</th><th>Human phenotype</th>'
+                '<th class="num">Strict</th><th class="num">Broad</th>'
+                '<th>Strict mouse pairings</th></tr></thead><tbody>'
+                + "".join(trs) + "</tbody></table>")
+
+    (PUB / "disorder").mkdir(exist_ok=True)
+    (PUB / "disorder" / f"{slug}.html").write_text(
+        page(f"{name} | DSM-5 Mouse Map", "\n".join(body), active=d))
+    print(f"wrote disorder/{slug}.html")
+
+
+def render_index():
+    cards = []
+    for d in ORDER:
+        data = json.loads((DATA / f"{d}.json").read_text())
+        if d in FULL:
+            zeros = sum(1 for c in data["criteria"]
+                        if c["kind"] == "scored" and c.get("zero_kind"))
+            zline = (f'<span class="chip zero">{zeros} unreachable</span> '
+                     if zeros else "")
+            cards.append(f"""<a class="card" href="/disorder/{data["slug"]}">
+<h3>{esc(data["name"])}</h3><div class="sub">{d}</div>
+<div class="row">{data["coverage"]:,} of {data["pool"]:,} genotypes evidence a
+criterion at coverage; {data["resolution"]:,} at resolution; curated list of
+{data["curated"]}.</div>
+<div class="row">{zline}<span class="chip ok">genotype rankings</span></div></a>""")
+        else:
+            cards.append(f"""<a class="card thin" href="/disorder/{data["slug"]}">
+<h3>{esc(data["name"])}</h3><div class="sub">{d}</div>
+<div class="row">{data["n_targets_strict"]} of {data["n_targets"]} screened
+symptom phenotypes carry a strict mouse pairing.</div>
+<div class="row"><span class="chip gap">criterion level only, no genotype
+rankings yet</span></div></a>""")
+
+    body = [f"""
+<h1>Which parts of a DSM-5 diagnosis can a mouse model?</h1>
+<p class="lede">A lookup over 32,535 MGI mouse genotypes and seven DSM-5
+disorders. Pick a disorder and get an honest answer to three questions: which
+criteria can be modelled in a mouse at all, which genotypes come closest to
+the criterion you care about, and what limitation is attached to each answer.
+The most valuable rows are the empty ones: this is the first resource that
+will tell you a criterion is unreachable, and say why.</p>
+<p class="lede">It is a scope statement, not a leaderboard. It makes no
+comparative claim against any other method.</p>
+<div class="notice">{ABSENCE_NOTE}</div>
+<h2>Disorders</h2>
+<div class="cards">{"".join(cards)}</div>
+<h2>Find a genotype or gene</h2>
+<p class="small">{ALLELE_NOTE}</p>
+<input class="search" id="q" type="search"
+ placeholder="Gene symbol (Pten, Shank3) or MGI genotype ID"
+ autocomplete="off">
+<div id="searchout" class="small">Loads the full 32,535-genotype index
+(about 3 MB) on first use.</div>
+<h2>How to read the numbers</h2>
+<p><b>Coverage</b> means a genotype's curated MGI annotations include at
+least one mouse phenotype term admitted for the criterion.
+<b>Resolution</b> means the match additionally survives a stricter
+specificity bar. A genotype evidencing four criteria at coverage and one at
+resolution is a different object from one evidencing two at both, so no
+ranking on this site is ever shown without its resolution.</p>
+<p>Scores summarize curated annotations, not experiments: a zero says the
+annotation record carries no admitted term, not that an assay was run and
+failed. Criterion labels on this site are paraphrases written for this
+resource; no DSM-5-TR text is reproduced. Two disorders, intellectual
+disability and major neurocognitive disorder, share one genotype on their
+curated lists; the curated label lists themselves are pairwise disjoint.</p>
+<script>
+(function () {{
+  var idx = null, box = document.getElementById("q"),
+      out = document.getElementById("searchout");
+  var FULLD = ["ASD", "SCZ", "ID", "NCD", "MDD"];
+  function row(g) {{
+    var cells = FULLD.map(function (d) {{
+      var v = g.d[d];
+      if (!v) return "<td></td>";
+      var cur = v[3] ? ' <span class="chip cur">curated</span>' : "";
+      return '<td class="num">' + v[0] + " / " + v[1] + cur + "</td>";
+    }}).join("");
+    return "<tr><td class=\\"mono\\"><a href=\\"https://www.informatics.jax.org/accession/"
+      + g.id + "\\">" + g.id + "</a></td><td><i>" + g.gene + "</i></td>" + cells + "</tr>";
+  }}
+  function search() {{
+    var q = box.value.trim().toLowerCase();
+    if (q.length < 2) {{ out.innerHTML = ""; return; }}
+    var hits = [], i, g;
+    for (i = 0; i < idx.length; i++) {{
+      g = idx[i];
+      if (g.gene.toLowerCase() === q || g.id.toLowerCase() === q) hits.push(g);
+    }}
+    if (!hits.length) {{
+      for (i = 0; i < idx.length && hits.length < 400; i++) {{
+        g = idx[i];
+        if (g.gene.toLowerCase().indexOf(q) === 0) hits.push(g);
+      }}
+    }}
+    if (!hits.length) {{
+      out.innerHTML = "No genotype matches. The index covers all 32,535 scored genotypes.";
+      return;
+    }}
+    hits.sort(function (a, b) {{
+      function s(g) {{
+        var t = 0, k;
+        for (k in g.d) t += g.d[k][0] + g.d[k][1];
+        return t;
+      }}
+      return s(b) - s(a) || (a.id < b.id ? -1 : 1);
+    }});
+    var shown = hits.slice(0, 200);
+    var note = "<p>" + shown.length + " allele(s) shown" +
+      (hits.length > shown.length ? " of " + hits.length + " matches (narrow the query for the rest)" : "") +
+      ". Answers are keyed on the allele: alleles of the same gene score independently, and often very differently.</p>";
+    out.innerHTML = note +
+      '<table><thead><tr><th>MGI genotype</th><th>Gene</th>' +
+      FULLD.map(function (d) {{ return "<th class=\\"num\\">" + d + " cov / res</th>"; }}).join("") +
+      "</tr></thead><tbody>" + shown.map(row).join("") + "</tbody></table>";
+  }}
+  box.addEventListener("input", function () {{
+    if (idx) {{ search(); return; }}
+    out.textContent = "Loading index...";
+    fetch("/data/genotypes.json").then(function (r) {{ return r.json(); }})
+      .then(function (j) {{ idx = j; search(); }});
+  }});
+}})();
+</script>
+"""]
+    (PUB / "index.html").write_text(page(
+        "DSM-5 Mouse Map: mouse model mappability catalogue",
+        "\n".join(body), active="index"))
+    print("wrote index.html")
+
+
+def render_all():
+    (PUB / "assets").mkdir(exist_ok=True)
+    (PUB / "assets" / "style.css").write_text(css())
+    for d in FULL:
+        render_full_disorder(d)
+    for d in CRIT_ONLY:
+        render_criterion_only(d)
+    render_index()
+
+
+if __name__ == "__main__":
+    render_all()

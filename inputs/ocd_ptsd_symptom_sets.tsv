@@ -1,0 +1,32 @@
+disorder	criterion_id	role	item	candidate_phenotype	phenotype_class	predicted_bar	hpo_term	hpo_label	in_master	notes
+OCD	OCD.A_obs	symptom	obsessions.1	Recurrent intrusive unwanted thoughts/urges/images	cognitive	adjudicated_none	HP:0008770	Obsessive-compulsive trait	novel	thought CONTENT; human-specific like SCZ delusions; resolves but no mouse analog
+OCD	OCD.A_obs	symptom	obsessions.assoc	Marked anxiety or distress (from obsessions)	affective	broad	HP:0000739	Anxiety	free:strict	anxiety proxy already strict in master
+OCD	OCD.A_comp	symptom	compulsions.1.motor	Repetitive behaviors: washing, ordering, checking	behavioral	strict	HP:0008762	Repetitive compulsive behavior	novel	THE well-mapped item: Sapap3/Slitrk5 over-grooming, marble burying
+OCD	OCD.A_comp	symptom	compulsions.1.mental	Mental acts: praying, counting, repeating words	cognitive	adjudicated_none	HP:0000722	Compulsive behaviors	novel	mental-act compulsions have no organism-level mouse analog
+OCD	OCD.B	impairment	time/impairment	Time-consuming (>1h/day) or distress/impairment	-	not_scored			-	impairment gate, not a symptom
+OCD	OCD.C	exclusion	substance/medical	Not attributable to substance/medical	-	not_scored			-	exclusion
+OCD	OCD.D	exclusion	other-disorder	Not better explained by another disorder	-	not_scored			-	exclusion
+PTSD	PTSD.A	gate	trauma-exposure	Exposure to death/injury/sexual violence	-	not_scored			-	stressor gate, not a symptom phenotype
+PTSD	PTSD.B1	symptom	intrusive-memories	Recurrent involuntary intrusive distressing memories	cognitive	adjudicated_none	HP:0032937	Recurrent, involuntary, and intrusive distressing memories	novel	VERBATIM HPO term exists; resolves then fails at mouse step = the product
+PTSD	PTSD.B2	symptom	trauma-dreams	Recurrent distressing trauma-related dreams	somatic	adjudicated_none	HP:0032938	Recurrent trauma-related distressing dreams	novel	dream CONTENT; unmappable
+PTSD	PTSD.B3	symptom	flashbacks-dissociation	Dissociative reactions / flashbacks	perceptual	adjudicated_none	HP:5200218	Derealization	novel	experiential; watch resolution (medical 'dissociation' terms collide)
+PTSD	PTSD.B4	symptom	cue-psych-distress	Intense psychological distress at trauma cues	affective	strict		(cued fear/conditioned distress)	novel	CUE REACTIVITY = fear conditioning; strict-mappable, NOT like B1-B3
+PTSD	PTSD.B5	symptom	cue-physio-reactivity	Marked physiological reactions to trauma cues	somatic	strict		(conditioned autonomic response)	novel	cued autonomic fear response; strict-mappable
+PTSD	PTSD.C1	symptom	avoid-internal	Avoidance of trauma memories/thoughts/feelings	cognitive	broad		(internal avoidance)	novel	internal avoidance; marginal
+PTSD	PTSD.C2	symptom	avoid-external	Avoidance of external trauma reminders	behavioral	strict	HP:0032942	Avoidance of stimuli associated with traumatic event	novel	VERBATIM HPO; behavioral avoidance paradigm; strict-mappable
+PTSD	PTSD.D1	symptom	dissociative-amnesia	Inability to remember trauma aspect	cognitive	broad		(dissociative amnesia)	novel	memory deficit maps partial; 'dissociative' quality experiential
+PTSD	PTSD.D2	symptom	negative-beliefs	Exaggerated negative beliefs about self/world	cognitive	adjudicated_none		(negative belief content)	novel	belief CONTENT; unmappable like delusions
+PTSD	PTSD.D3	symptom	distorted-self-blame	Distorted cognitions / self-blame	cognitive	adjudicated_none		(self-blame cognition)	novel	belief content; unmappable
+PTSD	PTSD.D4	symptom	negative-affect	Persistent negative emotional state (fear/anger/guilt/shame)	affective	broad	HP:6000011	Guilt	free:none	fear/anger broad; guilt/shame adjudicated_none (guilt already 'none' in master)
+PTSD	PTSD.D5	symptom	diminished-interest	Markedly diminished interest/participation	behavioral	broad		(anhedonia-like)	novel	anhedonia proxy; broad like MDD A2
+PTSD	PTSD.D6	symptom	detachment	Detachment or estrangement from others	behavioral	broad		(social withdrawal)	novel	social withdrawal maps broad
+PTSD	PTSD.D7	symptom	anhedonia	Inability to experience positive emotions	affective	broad		(anhedonia)	novel	anhedonia; broad
+PTSD	PTSD.E1	symptom	irritable-aggression	Irritable behavior / angry outbursts / aggression	behavioral	strict	HP:0000718	Aggressive behavior	free:strict	aggression already strict in master
+PTSD	PTSD.E2	symptom	reckless	Reckless or self-destructive behavior	behavioral	broad		(risk-taking)	novel	risk-taking maps partial
+PTSD	PTSD.E3	symptom	hypervigilance	Hypervigilance	behavioral	strict	HP:5200231	Hypervigilance	novel	arousal/vigilance; strict-mappable
+PTSD	PTSD.E4	symptom	startle	Exaggerated startle response	somatic	strict	HP:0002267	Exaggerated startle response	novel	VERBATIM HPO; acoustic startle/PPI = direct mouse paradigm
+PTSD	PTSD.E5	symptom	concentration	Problems with concentration	cognitive	broad		(attention deficit)	novel	attention; maps partial
+PTSD	PTSD.E6	symptom	sleep	Sleep disturbance	somatic	strict	HP:0002360	Sleep disturbance	novel	sleep; strict-mappable like MDD A4
+PTSD	PTSD.F	duration	duration	Duration >1 month	-	not_scored			-	duration gate
+PTSD	PTSD.G	impairment	impairment	Clinically significant distress/impairment	-	not_scored			-	impairment gate
+PTSD	PTSD.H	exclusion	substance/medical	Not attributable to substance/medical	-	not_scored			-	exclusion

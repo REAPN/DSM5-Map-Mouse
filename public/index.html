@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSM-5 Mouse Map: mouse model mappability catalogue</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/">DSM-5 <b>Mouse Map</b><span class="small"> mappability catalogue</span></a><nav class="d"><a href="/" class="on">Overview</a><a href="/disorder/autism" class="">ASD</a><a href="/disorder/schizophrenia" class="">SCZ</a><a href="/disorder/intellectual-disability" class="">ID</a><a href="/disorder/neurocognitive" class="">NCD</a><a href="/disorder/depression" class="">MDD</a><a href="/disorder/ocd" class="thin">OCD</a><a href="/disorder/ptsd" class="thin">PTSD</a></nav></div></header>
+<main class="wrap">
+
+<h1>Which parts of a DSM-5 diagnosis can a mouse model?</h1>
+<p class="lede">A lookup over 32,535 MGI mouse genotypes and seven DSM-5
+disorders. Pick a disorder and get an honest answer to three questions: which
+criteria can be modelled in a mouse at all, which genotypes come closest to
+the criterion you care about, and what limitation is attached to each answer.
+The most valuable rows are the empty ones: this is the first resource that
+will tell you a criterion is unreachable, and say why.</p>
+<p class="lede">It is a scope statement, not a leaderboard. It makes no
+comparative claim against any other method.</p>
+<div class="notice">Absence of an annotation is not absence of a phenotype. A criterion shown at zero means the catalogue of curated MGI annotations carries no admitted mouse term for it, not that no mouse shows the behaviour. A low score is never evidence against a mouse line.</div>
+<h2>Disorders</h2>
+<div class="cards"><a class="card" href="/disorder/autism">
+<h3>Autism spectrum disorder</h3><div class="sub">ASD</div>
+<div class="row">3,400 of 32,535 genotypes evidence a
+criterion at coverage; 1,200 at resolution; curated list of
+75.</div>
+<div class="row"><span class="chip zero">1 unreachable</span> <span class="chip ok">genotype rankings</span></div></a><a class="card" href="/disorder/schizophrenia">
+<h3>Schizophrenia</h3><div class="sub">SCZ</div>
+<div class="row">5,674 of 32,535 genotypes evidence a
+criterion at coverage; 1,418 at resolution; curated list of
+39.</div>
+<div class="row"><span class="chip zero">3 unreachable</span> <span class="chip ok">genotype rankings</span></div></a><a class="card" href="/disorder/intellectual-disability">
+<h3>Intellectual disability</h3><div class="sub">ID</div>
+<div class="row">2,750 of 32,535 genotypes evidence a
+criterion at coverage; 1,228 at resolution; curated list of
+80.</div>
+<div class="row"><span class="chip ok">genotype rankings</span></div></a><a class="card" href="/disorder/neurocognitive">
+<h3>Major neurocognitive disorder</h3><div class="sub">NCD</div>
+<div class="row">4,522 of 32,535 genotypes evidence a
+criterion at coverage; 1,384 at resolution; curated list of
+72.</div>
+<div class="row"><span class="chip ok">genotype rankings</span></div></a><a class="card" href="/disorder/depression">
+<h3>Major depressive disorder</h3><div class="sub">MDD</div>
+<div class="row">3,437 of 32,535 genotypes evidence a
+criterion at coverage; 1,401 at resolution; curated list of
+7.</div>
+<div class="row"><span class="chip zero">2 unreachable</span> <span class="chip ok">genotype rankings</span></div></a><a class="card thin" href="/disorder/ocd">
+<h3>Obsessive-compulsive disorder</h3><div class="sub">OCD</div>
+<div class="row">7 of 11 screened
+symptom phenotypes carry a strict mouse pairing.</div>
+<div class="row"><span class="chip gap">criterion level only, no genotype
+rankings yet</span></div></a><a class="card thin" href="/disorder/ptsd">
+<h3>Posttraumatic stress disorder</h3><div class="sub">PTSD</div>
+<div class="row">20 of 27 screened
+symptom phenotypes carry a strict mouse pairing.</div>
+<div class="row"><span class="chip gap">criterion level only, no genotype
+rankings yet</span></div></a></div>
+<h2>Find a genotype or gene</h2>
+<p class="small">Face validity is a property of an allele, not a gene. Among curated genes with three or more scored alleles, roughly nine in ten have one allele indistinguishable from background while another scores. Pten alone has 99 catalogued alleles running from five evidenced criteria to zero. Every answer on this site is therefore keyed on the MGI genotype; a gene search returns each allele separately.</p>
+<input class="search" id="q" type="search"
+ placeholder="Gene symbol (Pten, Shank3) or MGI genotype ID"
+ autocomplete="off">
+<div id="searchout" class="small">Loads the full 32,535-genotype index
+(about 3 MB) on first use.</div>
+<h2>How to read the numbers</h2>
+<p><b>Coverage</b> means a genotype's curated MGI annotations include at
+least one mouse phenotype term admitted for the criterion.
+<b>Resolution</b> means the match additionally survives a stricter
+specificity bar. A genotype evidencing four criteria at coverage and one at
+resolution is a different object from one evidencing two at both, so no
+ranking on this site is ever shown without its resolution.</p>
+<p>Scores summarize curated annotations, not experiments: a zero says the
+annotation record carries no admitted term, not that an assay was run and
+failed. Criterion labels on this site are paraphrases written for this
+resource; no DSM-5-TR text is reproduced. Two disorders, intellectual
+disability and major neurocognitive disorder, share one genotype on their
+curated lists; the curated label lists themselves are pairwise disjoint.</p>
+<script>
+(function () {
+  var idx = null, box = document.getElementById("q"),
+      out = document.getElementById("searchout");
+  var FULLD = ["ASD", "SCZ", "ID", "NCD", "MDD"];
+  function row(g) {
+    var cells = FULLD.map(function (d) {
+      var v = g.d[d];
+      if (!v) return "<td></td>";
+      var cur = v[3] ? ' <span class="chip cur">curated</span>' : "";
+      return '<td class="num">' + v[0] + " / " + v[1] + cur + "</td>";
+    }).join("");
+    return "<tr><td class=\"mono\"><a href=\"https://www.informatics.jax.org/accession/"
+      + g.id + "\">" + g.id + "</a></td><td><i>" + g.gene + "</i></td>" + cells + "</tr>";
+  }
+  function search() {
+    var q = box.value.trim().toLowerCase();
+    if (q.length < 2) { out.innerHTML = ""; return; }
+    var hits = [], i, g;
+    for (i = 0; i < idx.length; i++) {
+      g = idx[i];
+      if (g.gene.toLowerCase() === q || g.id.toLowerCase() === q) hits.push(g);
+    }
+    if (!hits.length) {
+      for (i = 0; i < idx.length && hits.length < 400; i++) {
+        g = idx[i];
+        if (g.gene.toLowerCase().indexOf(q) === 0) hits.push(g);
+      }
+    }
+    if (!hits.length) {
+      out.innerHTML = "No genotype matches. The index covers all 32,535 scored genotypes.";
+      return;
+    }
+    hits.sort(function (a, b) {
+      function s(g) {
+        var t = 0, k;
+        for (k in g.d) t += g.d[k][0] + g.d[k][1];
+        return t;
+      }
+      return s(b) - s(a) || (a.id < b.id ? -1 : 1);
+    });
+    var shown = hits.slice(0, 200);
+    var note = "<p>" + shown.length + " allele(s) shown" +
+      (hits.length > shown.length ? " of " + hits.length + " matches (narrow the query for the rest)" : "") +
+      ". Answers are keyed on the allele: alleles of the same gene score independently, and often very differently.</p>";
+    out.innerHTML = note +
+      '<table><thead><tr><th>MGI genotype</th><th>Gene</th>' +
+      FULLD.map(function (d) { return "<th class=\"num\">" + d + " cov / res</th>"; }).join("") +
+      "</tr></thead><tbody>" + shown.map(row).join("") + "</tbody></table>";
+  }
+  box.addEventListener("input", function () {
+    if (idx) { search(); return; }
+    out.textContent = "Loading index...";
+    fetch("/data/genotypes.json").then(function (r) { return r.json(); })
+      .then(function (j) { idx = j; search(); });
+  });
+})();
+</script>
+
+</main>
+<footer><div class="wrap">
+<p>Every number on this site re-derives from the run of record by
+<code>build.py</code> in the repository. Genotype run of record:
+<code>genotype_face_validity_seco_criterion_strictonly_prev25_span1_k4_a2floor_ncdB_constructfiltered.tsv</code>.
+Mouse phenotype vocabulary: Mammalian Phenotype Ontology. Human anchors: Human Phenotype Ontology.
+Human and mouse phenotype labels on this site are quoted from those two open
+ontologies, each shown with its term id; they are not quotations of any
+diagnostic manual.
+Criterion labels on this site are paraphrases; no DSM-5-TR text is reproduced.
+This resource makes no comparative claim against any other model-ranking method.</p>
+<p>Absence of an annotation is not absence of a phenotype. A criterion shown at zero means the catalogue of curated MGI annotations carries no admitted mouse term for it, not that no mouse shows the behaviour. A low score is never evidence against a mouse line.</p>
+</div></footer>
+</body>
+</html>
