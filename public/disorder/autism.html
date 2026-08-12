@@ -7,22 +7,24 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="/">DSM-5 <b>Mouse Map</b><span class="small"> mappability catalogue</span></a><nav class="d"><a href="/" class="">Overview</a><a href="/disorder/autism" class="on">ASD</a><a href="/disorder/schizophrenia" class="">SCZ</a><a href="/disorder/intellectual-disability" class="">ID</a><a href="/disorder/neurocognitive" class="">NCD</a><a href="/disorder/depression" class="">MDD</a><a href="/disorder/ocd" class="thin">OCD</a><a href="/disorder/ptsd" class="thin">PTSD</a></nav></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="/">DSM-5 <b>Mouse Map</b><span class="small"> mappability catalogue</span></a><nav class="d"><a href="/" class="">Overview</a><a href="/disorder/autism" class="on">ASD</a><a href="/disorder/schizophrenia" class="">SCZ</a><a href="/disorder/intellectual-disability" class="">ID</a><a href="/disorder/neurocognitive" class="">NCD</a><a href="/disorder/depression" class="">MDD</a><a href="/disorder/ocd" class="thin">OCD</a><a href="/disorder/ptsd" class="thin">PTSD</a><a href="/methods" class="">Methods</a></nav></div></header>
 <main class="wrap">
 <p class="kicker">ASD</p><h1>Autism spectrum disorder</h1>
-<p class="lede">Which diagnostic criteria of autism spectrum disorder can be modelled in a mouse at all, which MGI genotypes come closest to each criterion, and what limitation is attached to each answer. This page is a scope statement, not a leaderboard.</p>
-<div class="tiles"><div class="tile"><div class="n">32,535</div><div class="l">MGI genotypes scored</div></div><div class="tile"><div class="n">3,400</div><div class="l">evidence any criterion at coverage</div></div><div class="tile"><div class="n">1,200</div><div class="l">evidence any criterion at resolution</div></div><div class="tile"><div class="n warm">75</div><div class="l">genotypes on the curated ASD list</div></div></div>
-<div class="notice">Absence of an annotation is not absence of a phenotype. A criterion shown at zero means the catalogue of curated MGI annotations carries no admitted mouse term for it, not that no mouse shows the behaviour. A low score is never evidence against a mouse line.</div>
+<p class="lede">Which criteria of autism spectrum disorder can be modelled in a mouse at all, which MGI genotypes come closest to each criterion, and what limitation attaches to each answer. A scope statement, not a leaderboard.</p>
+<h2>How to read this page</h2>
+<p><b>Evidenced</b> means a genotype's curated MGI annotations include at least one mouse phenotype term admitted for the criterion. Click <span class="chip ok">evidenced</span> on any criterion row of a disorder page to see the admitted mouse (MP) terms and the human (HPO) anchors behind it.</p><p><b>Coverage</b> counts the genotypes that evidence a criterion. <b>Resolution</b> counts the subset whose match also survives a stricter specificity bar. They are different claims and are always shown together.</p><p><b>Curated</b> marks a genotype on the disorder model list curated by MGI (Mouse Genome Informatics), not by us. <b>Unreachable</b> marks a criterion with no admitted mouse term at all.</p><p class="small">Full definitions and a summary of the pipeline are on the <a href="/methods">Methods</a> page.</p>
+<div class="tiles"><div class="tile"><div class="n">32,535</div><div class="l">MGI genotypes scored</div></div><div class="tile"><div class="n">3,400</div><div class="l">evidence any criterion at coverage</div></div><div class="tile"><div class="n">1,200</div><div class="l">evidence any criterion at resolution</div></div><div class="tile"><div class="n warm">75</div><div class="l">genotypes on MGI's curated ASD list</div></div></div>
+<div class="notice">Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line.</div>
 <h2>The criterion ladder</h2>
-<p class="small legend"><span><span class="dot" style="background:#66b0ba"></span>coverage: genotype carries an admitted mouse term for the criterion</span><span><span class="dot" style="background:#0f6470"></span>resolution: the match additionally survives the stricter specificity bar</span></p><p class="small">Coverage and resolution are different claims and are always shown together. Bar length is relative to the largest criterion pool on this page.</p>
-<table><thead><tr><th></th><th>Criterion</th><th>Genotypes, of 32,535</th><th>Curated models with it</th><th>Status</th></tr></thead><tbody><tr><td class="mono">A1</td><td><b>Social-emotional reciprocity</b><br><span class="small">Weak social give and take, with little spontaneous sharing of interest or emotion</span></td><td><div class="barbox"><div class="barrow"><span class="cap">713 coverage</span><span class="bar" style="width:43px"></span></div><div class="barrow"><span class="cap">140 resolution</span><span class="bar res" style="width:8px"></span></div></div></td><td class="num">67 of 75</td><td><span class="chip ok">evidenced</span></td></tr><tr><td class="mono">A2</td><td><b>Nonverbal communicative behavior</b><br><span class="small">Reduced communicative use of gaze, gesture, and facial expression</span></td><td><div class="barbox"><div class="barrow"><span class="cap">0 coverage</span></div><div class="barrow"><span class="cap">0 resolution</span></div></div></td><td class="num">0 of 75</td><td><span class="chip zero">no admitted analog</span></td></tr><tr><td class="mono">A3</td><td><b>Peer relationships</b><br><span class="small">Difficulty forming and keeping social relationships</span></td><td><div class="barbox"><div class="barrow"><span class="cap">681 coverage</span><span class="bar" style="width:41px"></span></div><div class="barrow"><span class="cap">49 resolution</span><span class="bar res" style="width:3px"></span></div></div></td><td class="num">67 of 75</td><td><span class="chip ok">evidenced</span></td></tr><tr><td class="mono">B1</td><td><b>Repetitive motor patterns</b><br><span class="small">Repetitive movement, repetitive speech, or repetitive use of objects</span></td><td><div class="barbox"><div class="barrow"><span class="cap">581 coverage</span><span class="bar" style="width:35px"></span></div><div class="barrow"><span class="cap">174 resolution</span><span class="bar res" style="width:11px"></span></div></div></td><td class="num">22 of 75</td><td><span class="chip ok">evidenced</span></td></tr><tr><td class="mono">B2</td><td><b>Insistence on sameness</b><br><span class="small">Rigid routines and marked distress when they change</span></td><td><div class="barbox"><div class="barrow"><span class="cap">1,420 coverage</span><span class="bar" style="width:86px"></span></div><div class="barrow"><span class="cap">327 resolution</span><span class="bar res" style="width:20px"></span></div></div></td><td class="num">56 of 75</td><td><span class="chip ok">evidenced</span></td></tr><tr><td class="mono">B3</td><td><b>Restricted fixated interests</b><br><span class="small">Unusually intense and narrow interests</span></td><td><div class="barbox"><div class="barrow"><span class="cap">11 coverage</span><span class="bar" style="width:2px"></span></div><div class="barrow"><span class="cap">11 resolution</span><span class="bar res" style="width:2px"></span></div></div></td><td class="num">2 of 75</td><td><span class="chip ok">evidenced</span></td></tr><tr><td class="mono">B4</td><td><b>Sensory reactivity</b><br><span class="small">Over- or under-response to sensory stimuli, or unusual sensory fascination</span></td><td><div class="barbox"><div class="barrow"><span class="cap">2,643 coverage</span><span class="bar" style="width:160px"></span></div><div class="barrow"><span class="cap">766 resolution</span><span class="bar res" style="width:46px"></span></div></div></td><td class="num">45 of 75</td><td><span class="chip ok">evidenced</span></td></tr><tr><td class="mono">C</td><td><b>Early developmental onset</b></td><td><span class="small">not genotype-scored</span></td><td class="num"></td><td><span class="chip struct">structural criterion</span></td></tr><tr><td class="mono">D</td><td><b>Clinically significant impairment</b></td><td><span class="small">not genotype-scored</span></td><td class="num"></td><td><span class="chip struct">structural criterion</span></td></tr></tbody></table>
-<p class="small">Structural criteria (onset, duration, impairment, exclusion) are properties of a clinical course, not of a phenotype annotation, and the genotype run does not score them.</p>
-<h2>Criteria this catalogue cannot reach, and why</h2>
-<p>These rows are the reason this site exists. Each is a statement about the admitted annotation vocabulary, made under the rule that absence of an annotation is not absence of a phenotype.</p>
+<p class="small legend"><span><span class="dot" style="background:#66b0ba"></span>coverage: genotype carries an admitted mouse term for the criterion</span><span><span class="dot" style="background:#0f6470"></span>resolution: the match additionally survives the stricter specificity bar</span></p><p class="small">Bar length is relative to the largest criterion pool on this page.</p>
+<table><thead><tr><th></th><th>Criterion</th><th>Genotypes, of 32,535</th><th>Curated models with it</th><th>Status</th></tr></thead><tbody><tr><td class="mono">A1</td><td><b>Social-emotional reciprocity</b><br><span class="small">Weak social give and take, with little spontaneous sharing of interest or emotion</span></td><td><div class="barbox"><div class="barrow"><span class="cap">713 coverage</span><span class="bar" style="width:43px"></span></div><div class="barrow"><span class="cap">140 resolution</span><span class="bar res" style="width:8px"></span></div></div></td><td class="num">67 of 75</td><td><a class="chip ok" href="#c-ASD.A1" title="See the admitted mouse terms and human anchors">evidenced</a></td></tr><tr><td class="mono">A2</td><td><b>Nonverbal communicative behavior</b><br><span class="small">Reduced communicative use of gaze, gesture, and facial expression</span></td><td><div class="barbox"><div class="barrow"><span class="cap">0 coverage</span></div><div class="barrow"><span class="cap">0 resolution</span></div></div></td><td class="num">0 of 75</td><td><span class="chip zero">no admitted analog</span></td></tr><tr><td class="mono">A3</td><td><b>Peer relationships</b><br><span class="small">Difficulty forming and keeping social relationships</span></td><td><div class="barbox"><div class="barrow"><span class="cap">681 coverage</span><span class="bar" style="width:41px"></span></div><div class="barrow"><span class="cap">49 resolution</span><span class="bar res" style="width:3px"></span></div></div></td><td class="num">67 of 75</td><td><a class="chip ok" href="#c-ASD.A3" title="See the admitted mouse terms and human anchors">evidenced</a></td></tr><tr><td class="mono">B1</td><td><b>Repetitive motor patterns</b><br><span class="small">Repetitive movement, repetitive speech, or repetitive use of objects</span></td><td><div class="barbox"><div class="barrow"><span class="cap">581 coverage</span><span class="bar" style="width:35px"></span></div><div class="barrow"><span class="cap">174 resolution</span><span class="bar res" style="width:11px"></span></div></div></td><td class="num">22 of 75</td><td><a class="chip ok" href="#c-ASD.B1" title="See the admitted mouse terms and human anchors">evidenced</a></td></tr><tr><td class="mono">B2</td><td><b>Insistence on sameness</b><br><span class="small">Rigid routines and marked distress when they change</span></td><td><div class="barbox"><div class="barrow"><span class="cap">1,420 coverage</span><span class="bar" style="width:86px"></span></div><div class="barrow"><span class="cap">327 resolution</span><span class="bar res" style="width:20px"></span></div></div></td><td class="num">56 of 75</td><td><a class="chip ok" href="#c-ASD.B2" title="See the admitted mouse terms and human anchors">evidenced</a></td></tr><tr><td class="mono">B3</td><td><b>Restricted fixated interests</b><br><span class="small">Unusually intense and narrow interests</span></td><td><div class="barbox"><div class="barrow"><span class="cap">11 coverage</span><span class="bar" style="width:2px"></span></div><div class="barrow"><span class="cap">11 resolution</span><span class="bar res" style="width:2px"></span></div></div></td><td class="num">2 of 75</td><td><a class="chip ok" href="#c-ASD.B3" title="See the admitted mouse terms and human anchors">evidenced</a></td></tr><tr><td class="mono">B4</td><td><b>Sensory reactivity</b><br><span class="small">Over- or under-response to sensory stimuli, or unusual sensory fascination</span></td><td><div class="barbox"><div class="barrow"><span class="cap">2,643 coverage</span><span class="bar" style="width:160px"></span></div><div class="barrow"><span class="cap">766 resolution</span><span class="bar res" style="width:46px"></span></div></div></td><td class="num">45 of 75</td><td><a class="chip ok" href="#c-ASD.B4" title="See the admitted mouse terms and human anchors">evidenced</a></td></tr><tr><td class="mono">C</td><td><b>Early developmental onset</b></td><td><span class="small">not genotype-scored</span></td><td class="num"></td><td><span class="chip struct">structural criterion</span></td></tr><tr><td class="mono">D</td><td><b>Clinically significant impairment</b></td><td><span class="small">not genotype-scored</span></td><td class="num"></td><td><span class="chip struct">structural criterion</span></td></tr></tbody></table>
+<p class="small">Structural criteria (onset, duration, impairment, exclusion) are properties of a clinical course, not of a phenotype annotation. The genotype run does not score them.</p>
+<h2>Unreachable criteria</h2>
+<p>Each row is a statement about the admitted annotation vocabulary, made under the rule that absence of an annotation is not absence of a phenotype.</p>
 <div class="zero-row"><b>A2 Nonverbal communicative behavior: 0 of 32,535 genotypes.</b> No genotype in the run carries an admitted mouse analog for communicative use of gaze and gesture. The criterion appears in zero of 32,535 genotype records.</div>
-<h2>Closest genotypes, by criterion</h2>
-<p class="small">Tables show the top 25 genotypes by score among those evidencing the criterion at coverage; the count above each table states how many are not shown. The complete ranked list for every criterion is in <a href="/data/ASD.json">the JSON export</a>. Rankings are keyed on genotype, never on gene: face validity is a property of an allele.</p>
-<details><summary>A1 Social-emotional reciprocity
+<h2>Closest genotypes by criterion</h2>
+<p class="small">Tables show the top 25 genotypes by score among those evidencing the criterion at coverage. The complete ranked list for every criterion is in <a href="/data/ASD.json">the JSON export</a>. Rankings are keyed on genotype, never on gene: face validity is evaluated per allele.</p>
+<details id="c-ASD.A1"><summary>A1 Social-emotional reciprocity
 <span class="small">(713 at coverage, 140 at resolution)</span></summary>
 <div class="inner">
 <p class="small">Showing 25 of 713; 688 more in the JSON export.</p>
@@ -34,10 +36,10 @@
 <p class="small">A genotype appears above because its MGI annotations include
 at least one of these terms (or an admitted descendant). Per-genotype term
 attribution lives in the MGI annotation record linked from each genotype.</p>
-<h3>Human phenotype anchors for this criterion</h3>
+<h3>Human phenotype anchors</h3>
 <p><span class="mp"><b>HP:4000092</b> Poor conversational reciprocity</span><span class="mp"><b>HP:4000084</b> Reduced sharing of interests</span><span class="mp"><b>HP:5200027</b> Infrequent social initiations</span><span class="mp"><b>HP:5200028</b> Reduced responsiveness to social cues</span><span class="mp"><b>HP:5200310</b> Diminishment of social interactions</span><span class="mp"><b>HP:0012760</b> Reduced social responsiveness</span><span class="mp"><b>HP:5200121</b> Objectification of others</span><span class="mp"><b>HP:0012433</b> Abnormal social behavior</span><span class="mp"><b>HP:5200316</b> Diminishment of interpersonal communication</span></p>
 </div></details>
-<details><summary>A3 Peer relationships
+<details id="c-ASD.A3"><summary>A3 Peer relationships
 <span class="small">(681 at coverage, 49 at resolution)</span></summary>
 <div class="inner">
 <p class="small">Showing 25 of 681; 656 more in the JSON export.</p>
@@ -49,10 +51,10 @@ attribution lives in the MGI annotation record linked from each genotype.</p>
 <p class="small">A genotype appears above because its MGI annotations include
 at least one of these terms (or an admitted descendant). Per-genotype term
 attribution lives in the MGI annotation record linked from each genotype.</p>
-<h3>Human phenotype anchors for this criterion</h3>
+<h3>Human phenotype anchors</h3>
 <p><span class="mp"><b>HP:4000083</b> Lack of interest in peers</span><span class="mp"><b>HP:0000728</b> Reduced ability to form peer relationships</span><span class="mp"><b>HP:5200035</b> Reduced cooperative imaginative play</span><span class="mp"><b>HP:5200136</b> Reduced social reciprocity</span><span class="mp"><b>HP:5200016</b> Abnormal peer relationships</span></p>
 </div></details>
-<details><summary>B1 Repetitive motor patterns
+<details id="c-ASD.B1"><summary>B1 Repetitive motor patterns
 <span class="small">(581 at coverage, 174 at resolution)</span></summary>
 <div class="inner">
 <p class="small">Showing 25 of 581; 556 more in the JSON export.</p>
@@ -64,10 +66,10 @@ attribution lives in the MGI annotation record linked from each genotype.</p>
 <p class="small">A genotype appears above because its MGI annotations include
 at least one of these terms (or an admitted descendant). Per-genotype term
 attribution lives in the MGI annotation record linked from each genotype.</p>
-<h3>Human phenotype anchors for this criterion</h3>
+<h3>Human phenotype anchors</h3>
 <p><span class="mp"><b>HP:0010529</b> Echolalia</span><span class="mp"><b>HP:0000733</b> Motor stereotypy</span><span class="mp"><b>HP:5200108</b> Nonfunctional or atypical use of objects in play</span><span class="mp"><b>HP:0025774</b> Idiosyncratic use of words</span></p>
 </div></details>
-<details><summary>B2 Insistence on sameness
+<details id="c-ASD.B2"><summary>B2 Insistence on sameness
 <span class="small">(1,420 at coverage, 327 at resolution)</span></summary>
 <div class="inner">
 <p class="small">Showing 25 of 1420; 1,395 more in the JSON export.</p>
@@ -79,10 +81,10 @@ attribution lives in the MGI annotation record linked from each genotype.</p>
 <p class="small">A genotype appears above because its MGI annotations include
 at least one of these terms (or an admitted descendant). Per-genotype term
 attribution lives in the MGI annotation record linked from each genotype.</p>
-<h3>Human phenotype anchors for this criterion</h3>
+<h3>Human phenotype anchors</h3>
 <p><span class="mp"><b>HP:5200130</b> Insistence on sameness</span><span class="mp"><b>HP:0000732</b> Inflexible adherence to routines</span><span class="mp"><b>HP:5200052</b> Resistance to trivial environmental changes</span><span class="mp"><b>HP:0033360</b> Impaired ability to shift attention</span><span class="mp"><b>HP:5200129</b> Abnormal rituals</span></p>
 </div></details>
-<details><summary>B3 Restricted fixated interests
+<details id="c-ASD.B3"><summary>B3 Restricted fixated interests
 <span class="small">(11 at coverage, 11 at resolution)</span></summary>
 <div class="inner">
 <p class="small">All 11 genotypes shown.</p>
@@ -94,10 +96,10 @@ attribution lives in the MGI annotation record linked from each genotype.</p>
 <p class="small">A genotype appears above because its MGI annotations include
 at least one of these terms (or an admitted descendant). Per-genotype term
 attribution lives in the MGI annotation record linked from each genotype.</p>
-<h3>Human phenotype anchors for this criterion</h3>
+<h3>Human phenotype anchors</h3>
 <p><span class="mp"><b>HP:4000070</b> Fixated interests</span></p>
 </div></details>
-<details><summary>B4 Sensory reactivity
+<details id="c-ASD.B4"><summary>B4 Sensory reactivity
 <span class="small">(2,643 at coverage, 766 at resolution)</span></summary>
 <div class="inner">
 <p class="small">Showing 25 of 2643; 2,618 more in the JSON export.</p>
@@ -109,12 +111,12 @@ attribution lives in the MGI annotation record linked from each genotype.</p>
 <p class="small">A genotype appears above because its MGI annotations include
 at least one of these terms (or an admitted descendant). Per-genotype term
 attribution lives in the MGI annotation record linked from each genotype.</p>
-<h3>Human phenotype anchors for this criterion</h3>
+<h3>Human phenotype anchors</h3>
 <p><span class="mp"><b>HP:4000079</b> Sensory seeking</span><span class="mp"><b>HP:5200059</b> Sensory hyposensitivity unexplained by sensory deficit</span><span class="mp"><b>HP:0010829</b> Impaired temperature sensation</span><span class="mp"><b>HP:5200067</b> Visual sensory seeking</span><span class="mp"><b>HP:5200064</b> Olfactory sensory seeking</span><span class="mp"><b>HP:0007328</b> Impaired pain sensation</span><span class="mp"><b>HP:5200132</b> Atypical sensory examination of objects</span><span class="mp"><b>HP:5200058</b> Sensory hypersensitivity</span></p>
 </div></details>
-<h2>Limitations attached to every answer on this page</h2>
-<p>Absence of an annotation is not absence of a phenotype. A criterion shown at zero means the catalogue of curated MGI annotations carries no admitted mouse term for it, not that no mouse shows the behaviour. A low score is never evidence against a mouse line.</p>
-<p>Face validity is a property of an allele, not a gene. Among curated genes with three or more scored alleles, roughly nine in ten have one allele indistinguishable from background while another scores. Pten alone has 99 catalogued alleles running from five evidenced criteria to zero. Every answer on this site is therefore keyed on the MGI genotype; a gene search returns each allele separately.</p>
+<h2>Limitations</h2>
+<p>Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line.</p>
+<p>Face validity is evaluated per allele, not over an entire gene. Every answer on this site is keyed on the MGI genotype, and a gene search returns each allele separately.</p>
 <p>Scores summarize curated annotations, not experiments. A statement that a genotype does not evidence a criterion means the annotation record carries no admitted term for it; whether the assay was ever run is outside this catalogue. Rankings order genotypes within one criterion of one disorder and are not comparable across disorders.</p>
 </main>
 <footer><div class="wrap">
@@ -127,7 +129,18 @@ ontologies, each shown with its term id; they are not quotations of any
 diagnostic manual.
 Criterion labels on this site are paraphrases; no DSM-5-TR text is reproduced.
 This resource makes no comparative claim against any other model-ranking method.</p>
-<p>Absence of an annotation is not absence of a phenotype. A criterion shown at zero means the catalogue of curated MGI annotations carries no admitted mouse term for it, not that no mouse shows the behaviour. A low score is never evidence against a mouse line.</p>
+<p>Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line. We are working to expand the mappability catalogue.</p>
 </div></footer>
+<script>
+(function () {
+  function openTarget() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openTarget);
+  openTarget();
+})();
+</script>
 </body>
 </html>

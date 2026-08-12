@@ -7,11 +7,13 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="/">DSM-5 <b>Mouse Map</b><span class="small"> mappability catalogue</span></a><nav class="d"><a href="/" class="">Overview</a><a href="/disorder/autism" class="">ASD</a><a href="/disorder/schizophrenia" class="">SCZ</a><a href="/disorder/intellectual-disability" class="">ID</a><a href="/disorder/neurocognitive" class="">NCD</a><a href="/disorder/depression" class="">MDD</a><a href="/disorder/ocd" class="thin">OCD</a><a href="/disorder/ptsd" class="on thin">PTSD</a></nav></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="/">DSM-5 <b>Mouse Map</b><span class="small"> mappability catalogue</span></a><nav class="d"><a href="/" class="">Overview</a><a href="/disorder/autism" class="">ASD</a><a href="/disorder/schizophrenia" class="">SCZ</a><a href="/disorder/intellectual-disability" class="">ID</a><a href="/disorder/neurocognitive" class="">NCD</a><a href="/disorder/depression" class="">MDD</a><a href="/disorder/ocd" class="thin">OCD</a><a href="/disorder/ptsd" class="on thin">PTSD</a><a href="/methods" class="">Methods</a></nav></div></header>
 <main class="wrap">
 <p class="kicker">PTSD</p><h1>Posttraumatic stress disorder</h1>
-<div class="notice route"><b>Criterion-level entry only.</b> PTSD has been mapped at the criterion level: which symptom phenotypes have an admissible mouse analog in principle. No genotype run exists for it yet, so this page ranks nothing and names no model. Genotype rankings comparable to the five full disorders are future work.</div>
-<div class="notice">Absence of an annotation is not absence of a phenotype. A criterion shown at zero means the catalogue of curated MGI annotations carries no admitted mouse term for it, not that no mouse shows the behaviour. A low score is never evidence against a mouse line.</div>
+<div class="notice route"><b>Criterion-level entry only.</b> PTSD has been mapped at the criterion level: which symptom phenotypes have an admissible mouse analog in principle. No genotype run exists for it yet, so this page ranks nothing and names no model. Genotype rankings comparable to the five full disorders are future work. We are working to expand the mappability catalogue.</div>
+<h2>How to read this page</h2>
+<p>A <b>strict pairing</b> means the human phenotype behind a criterion maps to at least one mouse phenotype term under the strict eligibility bar; <b>broad</b> uses the permissive bar. <b>Structural</b> criteria (onset, duration, impairment, exclusion) are properties of a clinical course and are not scored. This page ranks no genotypes: the disorder is mapped at the criterion level only.</p><p class="small">Full definitions and a summary of the pipeline are on the <a href="/methods">Methods</a> page.</p>
+<div class="notice">Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line.</div>
 <div class="tiles"><div class="tile"><div class="n">27</div><div class="l">human symptom phenotypes screened</div></div><div class="tile"><div class="n">20</div><div class="l">with at least one strict mouse pairing</div></div></div>
 <h2>The criterion ladder</h2>
 <p class="small">Symptom items with their screening verdicts. "Strict pairs" counts human-to-mouse term pairings that pass the strict eligibility bar; "broad" the permissive bar. An item with no admissible pairing is named with the reason.</p>
@@ -31,7 +33,18 @@ ontologies, each shown with its term id; they are not quotations of any
 diagnostic manual.
 Criterion labels on this site are paraphrases; no DSM-5-TR text is reproduced.
 This resource makes no comparative claim against any other model-ranking method.</p>
-<p>Absence of an annotation is not absence of a phenotype. A criterion shown at zero means the catalogue of curated MGI annotations carries no admitted mouse term for it, not that no mouse shows the behaviour. A low score is never evidence against a mouse line.</p>
+<p>Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line. We are working to expand the mappability catalogue.</p>
 </div></footer>
+<script>
+(function () {
+  function openTarget() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openTarget);
+  openTarget();
+})();
+</script>
 </body>
 </html>

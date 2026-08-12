@@ -7,19 +7,21 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-<header class="site"><div class="wrap"><a class="brand" href="/">DSM-5 <b>Mouse Map</b><span class="small"> mappability catalogue</span></a><nav class="d"><a href="/" class="">Overview</a><a href="/disorder/autism" class="">ASD</a><a href="/disorder/schizophrenia" class="">SCZ</a><a href="/disorder/intellectual-disability" class="on">ID</a><a href="/disorder/neurocognitive" class="">NCD</a><a href="/disorder/depression" class="">MDD</a><a href="/disorder/ocd" class="thin">OCD</a><a href="/disorder/ptsd" class="thin">PTSD</a></nav></div></header>
+<header class="site"><div class="wrap"><a class="brand" href="/">DSM-5 <b>Mouse Map</b><span class="small"> mappability catalogue</span></a><nav class="d"><a href="/" class="">Overview</a><a href="/disorder/autism" class="">ASD</a><a href="/disorder/schizophrenia" class="">SCZ</a><a href="/disorder/intellectual-disability" class="on">ID</a><a href="/disorder/neurocognitive" class="">NCD</a><a href="/disorder/depression" class="">MDD</a><a href="/disorder/ocd" class="thin">OCD</a><a href="/disorder/ptsd" class="thin">PTSD</a><a href="/methods" class="">Methods</a></nav></div></header>
 <main class="wrap">
 <p class="kicker">ID</p><h1>Intellectual disability</h1>
-<p class="lede">Which diagnostic criteria of intellectual disability can be modelled in a mouse at all, which MGI genotypes come closest to each criterion, and what limitation is attached to each answer. This page is a scope statement, not a leaderboard.</p>
-<div class="tiles"><div class="tile"><div class="n">32,535</div><div class="l">MGI genotypes scored</div></div><div class="tile"><div class="n">2,750</div><div class="l">evidence any criterion at coverage</div></div><div class="tile"><div class="n">1,228</div><div class="l">evidence any criterion at resolution</div></div><div class="tile"><div class="n warm">80</div><div class="l">genotypes on the curated ID list</div></div></div>
-<div class="notice">Absence of an annotation is not absence of a phenotype. A criterion shown at zero means the catalogue of curated MGI annotations carries no admitted mouse term for it, not that no mouse shows the behaviour. A low score is never evidence against a mouse line.</div>
+<p class="lede">Which criteria of intellectual disability can be modelled in a mouse at all, which MGI genotypes come closest to each criterion, and what limitation attaches to each answer. A scope statement, not a leaderboard.</p>
+<h2>How to read this page</h2>
+<p><b>Evidenced</b> means a genotype's curated MGI annotations include at least one mouse phenotype term admitted for the criterion. Click <span class="chip ok">evidenced</span> on any criterion row of a disorder page to see the admitted mouse (MP) terms and the human (HPO) anchors behind it.</p><p><b>Coverage</b> counts the genotypes that evidence a criterion. <b>Resolution</b> counts the subset whose match also survives a stricter specificity bar. They are different claims and are always shown together.</p><p><b>Curated</b> marks a genotype on the disorder model list curated by MGI (Mouse Genome Informatics), not by us. <b>Unreachable</b> marks a criterion with no admitted mouse term at all.</p><p class="small">Full definitions and a summary of the pipeline are on the <a href="/methods">Methods</a> page.</p>
+<div class="tiles"><div class="tile"><div class="n">32,535</div><div class="l">MGI genotypes scored</div></div><div class="tile"><div class="n">2,750</div><div class="l">evidence any criterion at coverage</div></div><div class="tile"><div class="n">1,228</div><div class="l">evidence any criterion at resolution</div></div><div class="tile"><div class="n warm">80</div><div class="l">genotypes on MGI's curated ID list</div></div></div>
+<div class="notice">Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line.</div>
 <h2>The criterion ladder</h2>
-<p class="small legend"><span><span class="dot" style="background:#66b0ba"></span>coverage: genotype carries an admitted mouse term for the criterion</span><span><span class="dot" style="background:#0f6470"></span>resolution: the match additionally survives the stricter specificity bar</span></p><p class="small">Coverage and resolution are different claims and are always shown together. Bar length is relative to the largest criterion pool on this page.</p>
-<table><thead><tr><th></th><th>Criterion</th><th>Genotypes, of 32,535</th><th>Curated models with it</th><th>Status</th></tr></thead><tbody><tr><td class="mono">A</td><td><b>Intellectual functions</b><br><span class="small">Impaired reasoning, problem solving, planning, abstract thought, and learning</span></td><td><div class="barbox"><div class="barrow"><span class="cap">1,605 coverage</span><span class="bar" style="width:160px"></span></div><div class="barrow"><span class="cap">486 resolution</span><span class="bar res" style="width:48px"></span></div></div></td><td class="num">39 of 80</td><td><span class="chip ok">evidenced</span></td></tr><tr><td class="mono">B</td><td><b>Adaptive functioning</b><br><span class="small">Adaptive behaviour falling short of age expectations for independent daily living</span></td><td><div class="barbox"><div class="barrow"><span class="cap">1,478 coverage</span><span class="bar" style="width:147px"></span></div><div class="barrow"><span class="cap">783 resolution</span><span class="bar res" style="width:78px"></span></div></div></td><td class="num">20 of 80</td><td><span class="chip ok">evidenced</span></td></tr><tr><td class="mono">C</td><td><b>Developmental onset</b></td><td><span class="small">not genotype-scored</span></td><td class="num"></td><td><span class="chip struct">structural criterion</span></td></tr></tbody></table>
-<p class="small">Structural criteria (onset, duration, impairment, exclusion) are properties of a clinical course, not of a phenotype annotation, and the genotype run does not score them.</p>
-<h2>Closest genotypes, by criterion</h2>
-<p class="small">Tables show the top 25 genotypes by score among those evidencing the criterion at coverage; the count above each table states how many are not shown. The complete ranked list for every criterion is in <a href="/data/ID.json">the JSON export</a>. Rankings are keyed on genotype, never on gene: face validity is a property of an allele.</p>
-<details><summary>A Intellectual functions
+<p class="small legend"><span><span class="dot" style="background:#66b0ba"></span>coverage: genotype carries an admitted mouse term for the criterion</span><span><span class="dot" style="background:#0f6470"></span>resolution: the match additionally survives the stricter specificity bar</span></p><p class="small">Bar length is relative to the largest criterion pool on this page.</p>
+<table><thead><tr><th></th><th>Criterion</th><th>Genotypes, of 32,535</th><th>Curated models with it</th><th>Status</th></tr></thead><tbody><tr><td class="mono">A</td><td><b>Intellectual functions</b><br><span class="small">Impaired reasoning, problem solving, planning, abstract thought, and learning</span></td><td><div class="barbox"><div class="barrow"><span class="cap">1,605 coverage</span><span class="bar" style="width:160px"></span></div><div class="barrow"><span class="cap">486 resolution</span><span class="bar res" style="width:48px"></span></div></div></td><td class="num">39 of 80</td><td><a class="chip ok" href="#c-ID.A" title="See the admitted mouse terms and human anchors">evidenced</a></td></tr><tr><td class="mono">B</td><td><b>Adaptive functioning</b><br><span class="small">Adaptive behaviour falling short of age expectations for independent daily living</span></td><td><div class="barbox"><div class="barrow"><span class="cap">1,478 coverage</span><span class="bar" style="width:147px"></span></div><div class="barrow"><span class="cap">783 resolution</span><span class="bar res" style="width:78px"></span></div></div></td><td class="num">20 of 80</td><td><a class="chip ok" href="#c-ID.B" title="See the admitted mouse terms and human anchors">evidenced</a></td></tr><tr><td class="mono">C</td><td><b>Developmental onset</b></td><td><span class="small">not genotype-scored</span></td><td class="num"></td><td><span class="chip struct">structural criterion</span></td></tr></tbody></table>
+<p class="small">Structural criteria (onset, duration, impairment, exclusion) are properties of a clinical course, not of a phenotype annotation. The genotype run does not score them.</p>
+<h2>Closest genotypes by criterion</h2>
+<p class="small">Tables show the top 25 genotypes by score among those evidencing the criterion at coverage. The complete ranked list for every criterion is in <a href="/data/ID.json">the JSON export</a>. Rankings are keyed on genotype, never on gene: face validity is evaluated per allele.</p>
+<details id="c-ID.A"><summary>A Intellectual functions
 <span class="small">(1,605 at coverage, 486 at resolution)</span></summary>
 <div class="inner">
 <p class="small">Showing 25 of 1605; 1,580 more in the JSON export.</p>
@@ -31,10 +33,10 @@
 <p class="small">A genotype appears above because its MGI annotations include
 at least one of these terms (or an admitted descendant). Per-genotype term
 attribution lives in the MGI annotation record linked from each genotype.</p>
-<h3>Human phenotype anchors for this criterion</h3>
+<h3>Human phenotype anchors</h3>
 <p><span class="mp"><b>HP:0033055</b> Impaired ability to plan</span><span class="mp"><b>HP:0033056</b> Impaired ability to organize</span><span class="mp"><b>HP:0002354</b> Memory impairment</span><span class="mp"><b>HP:0010522</b> Dyslexia</span><span class="mp"><b>HP:0100543</b> Cognitive impairment</span><span class="mp"><b>HP:0002442</b> Dyscalculia</span><span class="mp"><b>HP:0001328</b> Specific learning disability</span><span class="mp"><b>HP:0033051</b> Impaired executive functioning</span><span class="mp"><b>HP:5200401</b> Abnormal judgment</span><span class="mp"><b>HP:0010526</b> Dysgraphia</span></p>
 </div></details>
-<details><summary>B Adaptive functioning
+<details id="c-ID.B"><summary>B Adaptive functioning
 <span class="small">(1,478 at coverage, 783 at resolution)</span></summary>
 <div class="inner">
 <p class="small">Showing 25 of 1478; 1,453 more in the JSON export.</p>
@@ -46,12 +48,12 @@ attribution lives in the MGI annotation record linked from each genotype.</p>
 <p class="small">A genotype appears above because its MGI annotations include
 at least one of these terms (or an admitted descendant). Per-genotype term
 attribution lives in the MGI annotation record linked from each genotype.</p>
-<h3>Human phenotype anchors for this criterion</h3>
+<h3>Human phenotype anchors</h3>
 <p><span class="mp"><b>HP:0031058</b> Impairment of activities of daily living</span><span class="mp"><b>HP:5200037</b> Lack of expressed empathy</span><span class="mp"><b>HP:0002463</b> Language impairment</span><span class="mp"><b>HP:0034434</b> Abnormal communication</span><span class="mp"><b>HP:5200316</b> Diminishment of interpersonal communication</span><span class="mp"><b>HP:0000728</b> Reduced ability to form peer relationships</span><span class="mp"><b>HP:5200021</b> Reduced social insight</span><span class="mp"><b>HP:5200310</b> Diminishment of social interactions</span><span class="mp"><b>HP:0007086</b> Social and occupational deterioration</span><span class="mp"><b>HP:5200024</b> Abnormal relationship</span><span class="mp"><b>HP:5200118</b> Difficulty recognizing another's emotions</span></p>
 </div></details>
-<h2>Limitations attached to every answer on this page</h2>
-<p>Absence of an annotation is not absence of a phenotype. A criterion shown at zero means the catalogue of curated MGI annotations carries no admitted mouse term for it, not that no mouse shows the behaviour. A low score is never evidence against a mouse line.</p>
-<p>Face validity is a property of an allele, not a gene. Among curated genes with three or more scored alleles, roughly nine in ten have one allele indistinguishable from background while another scores. Pten alone has 99 catalogued alleles running from five evidenced criteria to zero. Every answer on this site is therefore keyed on the MGI genotype; a gene search returns each allele separately.</p>
+<h2>Limitations</h2>
+<p>Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line.</p>
+<p>Face validity is evaluated per allele, not over an entire gene. Every answer on this site is keyed on the MGI genotype, and a gene search returns each allele separately.</p>
 <p>Scores summarize curated annotations, not experiments. A statement that a genotype does not evidence a criterion means the annotation record carries no admitted term for it; whether the assay was ever run is outside this catalogue. Rankings order genotypes within one criterion of one disorder and are not comparable across disorders.</p>
 </main>
 <footer><div class="wrap">
@@ -64,7 +66,18 @@ ontologies, each shown with its term id; they are not quotations of any
 diagnostic manual.
 Criterion labels on this site are paraphrases; no DSM-5-TR text is reproduced.
 This resource makes no comparative claim against any other model-ranking method.</p>
-<p>Absence of an annotation is not absence of a phenotype. A criterion shown at zero means the catalogue of curated MGI annotations carries no admitted mouse term for it, not that no mouse shows the behaviour. A low score is never evidence against a mouse line.</p>
+<p>Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line. We are working to expand the mappability catalogue.</p>
 </div></footer>
+<script>
+(function () {
+  function openTarget() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openTarget);
+  openTarget();
+})();
+</script>
 </body>
 </html>

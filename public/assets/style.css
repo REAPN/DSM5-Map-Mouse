@@ -67,7 +67,11 @@ details .inner { padding: 4px 14px 14px; }
 .card .row { font-size: 0.88rem; margin-top: 8px; }
 .card.thin h3 { color: var(--route); }
 footer { margin-top: 50px; border-top: 1px solid var(--hair); padding: 18px 0 40px; color: var(--sec); font-size: 0.85rem; }
-input.search { width: 100%; max-width: 430px; font: inherit; padding: 9px 12px; border: 1px solid var(--hair); border-radius: 6px; background: var(--panel); }
+input.search { width: 100%; max-width: 640px; font: inherit; font-size: 1.05rem; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 6px; background: var(--panel); }
+input.search:focus { outline: 2px solid var(--fv); border-color: var(--fv); }
+a.chip { text-decoration: none; cursor: pointer; }
+.pagehit { display: block; background: var(--panel); border: 1px solid var(--hair); border-left: 4px solid var(--fv); border-radius: 6px; padding: 8px 14px; margin: 8px 0; text-decoration: none; color: var(--ink); font-size: 0.95rem; }
+.pagehit b { color: var(--fv); }
 #searchout { margin-top: 12px; }
 .small { font-size: 0.85rem; color: var(--sec); }
 .legend span { margin-right: 16px; font-size: 0.85rem; color: var(--sec); }
