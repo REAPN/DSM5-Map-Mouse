@@ -16,12 +16,16 @@ ROOT = Path(__file__).parent
 DATA = ROOT / "public" / "data"
 PUB = ROOT / "public"
 
-# Project palette, from deck_assets/style.py (authoritative).
-INK = "#141210"; SEC = "#3a3630"; SURF = "#fbfaf8"; PANEL = "#ffffff"
-HAIR = "#8a847a"; FLAT = "#f0eee8"
-FV = "#0f6470"; FV_L = "#d9ecef"; FV_E = "#66b0ba"
-ALERT = "#9d2235"; ALERT_L = "#f7e2e5"
-ROUTE = "#a15c00"; ROUTE_L = "#fbeed6"
+# Site palette (An, 2026-08-13): clinical blues, organic green, sharp cool
+# neutrals. No red-green opposition anywhere (color-blind safety): negatives
+# use berry, warnings amber, positives blue, curated green. All fg/bg pairs
+# validated at WCAG AA 4.5:1. Diverges deliberately from deck_assets.
+INK = "#1b1e21"; SEC = "#464c52"; SURF = "#f6f8fa"; PANEL = "#ffffff"
+HAIR = "#97a0a8"; FLAT = "#edf1f4"
+FV = "#155f8f"; FV_L = "#dcebf6"; FV_E = "#79abd0"
+GREEN = "#25714b"; GREEN_L = "#dcefe4"
+ALERT = "#8e3b5c"; ALERT_L = "#f5e3ea"
+ROUTE = "#7d5a14"; ROUTE_L = "#f7eed9"
 
 FULL = ["ASD", "SCZ", "ID", "NCD", "MDD"]
 CRIT_ONLY = ["OCD", "PTSD"]
@@ -225,16 +229,18 @@ def css():
   --ink: {INK}; --sec: {SEC}; --surf: {SURF}; --panel: {PANEL};
   --hair: {HAIR}; --flat: {FLAT};
   --fv: {FV}; --fv-l: {FV_L}; --fv-e: {FV_E};
+  --green: {GREEN}; --green-l: {GREEN_L};
   --alert: {ALERT}; --alert-l: {ALERT_L};
   --route: {ROUTE}; --route-l: {ROUTE_L};
 }}
 * {{ box-sizing: border-box; }}
 body {{
   margin: 0; background: var(--surf); color: var(--ink);
-  font: 16px/1.55 "Source Serif 4", Georgia, "Times New Roman", serif;
+  font: 16px/1.55 "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }}
+h1, h2, h3, summary h2 {{ font-family: "IBM Plex Serif", Georgia, serif; }}
 a {{ color: var(--fv); }}
-code, .mono {{ font-family: "SF Mono", "Cascadia Code", Consolas, monospace; font-size: 0.86em; overflow-wrap: anywhere; }}
+code, .mono {{ font-family: "IBM Plex Mono", "SF Mono", Consolas, monospace; font-size: 0.86em; overflow-wrap: anywhere; }}
 .tscroll {{ overflow-x: auto; }}
 .skip {{ position: absolute; left: -9999px; }}
 .skip:focus {{ position: static; display: inline-block; padding: 8px 12px; background: var(--fv); color: #fff; }}
@@ -260,11 +266,6 @@ details.sub {{ border-style: dashed; }}
 .notice {{ border-left: 4px solid var(--fv); background: var(--fv-l); padding: 10px 14px; margin: 18px 0; font-size: 0.92rem; }}
 .notice.alert {{ border-color: var(--alert); background: var(--alert-l); }}
 .notice.route {{ border-color: var(--route); background: var(--route-l); }}
-.tiles {{ display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }}
-.tile {{ background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 10px 16px; min-width: 150px; }}
-.tile .n {{ font-size: 1.5rem; font-weight: 700; color: var(--fv); }}
-.tile .n.warm {{ color: var(--route); }}
-.tile .l {{ font-size: 0.85rem; color: var(--sec); }}
 table {{ border-collapse: collapse; width: 100%; background: var(--panel); font-size: 0.92rem; }}
 th {{ text-align: left; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sec); border-bottom: 2px solid var(--ink); padding: 7px 9px; }}
 td {{ border-bottom: 1px solid var(--flat); padding: 7px 9px; vertical-align: top; }}
@@ -281,7 +282,7 @@ tr:hover td, tr:focus-within td {{ background: var(--fv-l); }}
 .chip.gap {{ background: var(--route-l); color: var(--route); }}
 .chip.cov {{ background: var(--panel); color: var(--fv); border: 1px solid var(--fv-e); }}
 .chip.struct {{ background: var(--flat); color: var(--sec); }}
-.chip.cur {{ background: var(--fv); color: var(--panel); }}
+.chip.cur {{ background: var(--green); color: var(--panel); }}
 a.chip {{ text-decoration: underline; text-underline-offset: 2px; }}
 a.chip:hover {{ filter: brightness(0.92); }}
 .crit-list {{ font-variant-numeric: tabular-nums; white-space: nowrap; }}
@@ -336,7 +337,7 @@ def nav(active=None):
 
 FAVICON = ("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' "
            "viewBox='0 0 16 16'><rect width='16' height='16' rx='3' "
-           "fill='%230f6470'/><text x='8' y='12' font-size='10' "
+           "fill='%23155f8f'/><text x='8' y='12' font-size='10' "
            "font-family='Georgia' fill='white' text-anchor='middle'>M"
            "</text></svg>")
 
@@ -353,6 +354,9 @@ def page(title, body, active=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <link rel="icon" href="{FAVICON}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:wght@600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -404,16 +408,10 @@ def render_full_disorder(d):
     body.append(
         f'<p class="lede">Which criteria of {esc(name.lower())} a mouse can '
         'model, which MGI genotypes come closest, and what limitation '
-        'attaches. A scope statement, not a leaderboard.</p>')
+        'attaches, for assisting in setting scope of inference for an '
+        'MGI-registered mouse model.</p>')
 
     body.append(howto_block("full"))
-
-    body.append('<div class="tiles">'
-        f'<div class="tile"><div class="n">{data["pool"]:,}</div><div class="l">MGI genotypes scored</div></div>'
-        f'<div class="tile"><div class="n">{data["coverage"]:,}</div><div class="l">evidence any criterion at coverage</div></div>'
-        f'<div class="tile"><div class="n">{data["resolution"]:,}</div><div class="l">evidence any criterion at resolution</div></div>'
-        f'<div class="tile"><div class="n warm">{data["curated"]:,}</div><div class="l">genotypes on MGI\'s curated {d} list</div></div>'
-        '</div>')
 
     if d == "MDD":
         body.append('<div class="notice route"><b>Pilot run.</b> '
@@ -512,10 +510,9 @@ def render_full_disorder(d):
         f'overall</h2> <span class="small">({oa["total"]:,} genotypes '
         'evidence at least one criterion)</span></summary>'
         '<div class="inner">'
-        f'<p class="small">Top {DISPLAY_CAP} by criteria evidenced at '
-        'coverage, then at resolution, curated first. Example phenotypes '
-        'name one admitted mouse term per evidenced criterion, so you know '
-        'what to look for in the MGI record.</p>'
+        f'<p class="small">Top {DISPLAY_CAP} genotypes by evidenced criteria '
+        'at coverage, coverage at resolution, and MGI declared disorder '
+        'model.</p>'
         '<table><thead><tr><th>MGI genotype</th><th>Gene</th>'
         '<th>Criteria (cov / res)</th>'
         '<th>Which criteria (bold at resolution)</th>'
@@ -602,10 +599,6 @@ def render_criterion_only(d):
         'exists yet, so this page ranks nothing and names no model.</div>')
     body.append(howto_block("crit"))
 
-    body.append('<div class="tiles">'
-        f'<div class="tile"><div class="n">{data["n_targets"]}</div><div class="l">human symptom phenotypes screened</div></div>'
-        f'<div class="tile"><div class="n">{data["n_targets_strict"]}</div><div class="l">with at least one strict mouse pairing</div></div>'
-        '</div>')
 
     ladder = []
     ladder.append('<p class="small">Symptom items with their screening '
@@ -741,8 +734,8 @@ symbol, genotype ID, or disorder name.</div>
 translate, in part because their scopes of inference were never assessed
 against the syndromic conditions they were designed for. Pick a disorder or
 genotype to see which criteria a mouse can model, which genotypes come
-closest, and what limitation attaches. A scope statement, not a
-leaderboard.</p>
+closest, and what limitation attaches, for assisting in setting scope of
+inference for an MGI-registered mouse model.</p>
 <h2>Disorders</h2>
 <p class="small"><b>Coverage</b>: a genotype carries an admitted mouse term
 for a criterion. <b>Resolution</b>: the match also survives a stricter bar.

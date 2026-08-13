@@ -1,18 +1,20 @@
 
 :root {
-  --ink: #141210; --sec: #3a3630; --surf: #fbfaf8; --panel: #ffffff;
-  --hair: #8a847a; --flat: #f0eee8;
-  --fv: #0f6470; --fv-l: #d9ecef; --fv-e: #66b0ba;
-  --alert: #9d2235; --alert-l: #f7e2e5;
-  --route: #a15c00; --route-l: #fbeed6;
+  --ink: #1b1e21; --sec: #464c52; --surf: #f6f8fa; --panel: #ffffff;
+  --hair: #97a0a8; --flat: #edf1f4;
+  --fv: #155f8f; --fv-l: #dcebf6; --fv-e: #79abd0;
+  --green: #25714b; --green-l: #dcefe4;
+  --alert: #8e3b5c; --alert-l: #f5e3ea;
+  --route: #7d5a14; --route-l: #f7eed9;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--surf); color: var(--ink);
-  font: 16px/1.55 "Source Serif 4", Georgia, "Times New Roman", serif;
+  font: 16px/1.55 "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
+h1, h2, h3, summary h2 { font-family: "IBM Plex Serif", Georgia, serif; }
 a { color: var(--fv); }
-code, .mono { font-family: "SF Mono", "Cascadia Code", Consolas, monospace; font-size: 0.86em; overflow-wrap: anywhere; }
+code, .mono { font-family: "IBM Plex Mono", "SF Mono", Consolas, monospace; font-size: 0.86em; overflow-wrap: anywhere; }
 .tscroll { overflow-x: auto; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { position: static; display: inline-block; padding: 8px 12px; background: var(--fv); color: #fff; }
@@ -38,11 +40,6 @@ details.sub { border-style: dashed; }
 .notice { border-left: 4px solid var(--fv); background: var(--fv-l); padding: 10px 14px; margin: 18px 0; font-size: 0.92rem; }
 .notice.alert { border-color: var(--alert); background: var(--alert-l); }
 .notice.route { border-color: var(--route); background: var(--route-l); }
-.tiles { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
-.tile { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 10px 16px; min-width: 150px; }
-.tile .n { font-size: 1.5rem; font-weight: 700; color: var(--fv); }
-.tile .n.warm { color: var(--route); }
-.tile .l { font-size: 0.85rem; color: var(--sec); }
 table { border-collapse: collapse; width: 100%; background: var(--panel); font-size: 0.92rem; }
 th { text-align: left; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sec); border-bottom: 2px solid var(--ink); padding: 7px 9px; }
 td { border-bottom: 1px solid var(--flat); padding: 7px 9px; vertical-align: top; }
@@ -59,7 +56,7 @@ tr:hover td, tr:focus-within td { background: var(--fv-l); }
 .chip.gap { background: var(--route-l); color: var(--route); }
 .chip.cov { background: var(--panel); color: var(--fv); border: 1px solid var(--fv-e); }
 .chip.struct { background: var(--flat); color: var(--sec); }
-.chip.cur { background: var(--fv); color: var(--panel); }
+.chip.cur { background: var(--green); color: var(--panel); }
 a.chip { text-decoration: underline; text-underline-offset: 2px; }
 a.chip:hover { filter: brightness(0.92); }
 .crit-list { font-variant-numeric: tabular-nums; white-space: nowrap; }
