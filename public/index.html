@@ -17,74 +17,58 @@
  placeholder="Gene (Pten), MGI ID, or disorder"
  aria-label="Search genes, MGI genotype IDs, or disorders"
  autocomplete="off">
-<div id="searchout" class="small" role="status" aria-live="polite">Searches
-the 32,535 scored MGI genotypes by gene symbol or genotype ID, and the seven
-disorders by name. The genotype index (about 3 MB) loads on first use.</div>
-<p class="small">Face validity is evaluated per allele, not over an entire gene. Every answer on this site is keyed on the MGI genotype, and a gene search returns each allele separately. We are working to expand the mappability catalogue.</p>
+<div id="searchout" class="small" role="status" aria-live="polite">Search
+32,535 MGI genotypes with 4 or more annotated mammalian phenotypes by gene
+symbol, genotype ID, or disorder name.</div>
 <p class="lede">Mouse models of psychiatric disorder at times fail to
-translate to humans, in part because their scopes of inference were never
-strictly assessed against the syndromic conditions they were designed for.
-This site is a lookup over the 32,535 MGI mouse genotypes that carry four or
-more curated mammalian phenotypes, across seven DSM-5 disorders and
-counting.</p>
-<p class="lede">Pick a disorder or genotype to assess which criteria can be
-modelled in a mouse at all, which genotypes come closest to the criterion you
-care about, and what limitation attaches to each answer. A scope statement,
-not a leaderboard: this site makes no comparative claim against any other
-method.</p>
-<div class="notice">Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line.</div>
+translate, in part because their scopes of inference were never assessed
+against the syndromic conditions they were designed for. Pick a disorder or
+genotype to see which criteria a mouse can model, which genotypes come
+closest, and what limitation attaches. A scope statement, not a
+leaderboard.</p>
 <h2>Disorders</h2>
 <p class="small"><b>Coverage</b>: a genotype carries an admitted mouse term
 for a criterion. <b>Resolution</b>: the match also survives a stricter bar.
-Full definitions under How to read, below, and on
-<a href="/methods">Methods</a>.</p>
+Full definitions under How to read, below.</p>
 <div class="cards"><a class="card" href="/disorder/autism">
 <h3>Autism spectrum disorder</h3><div class="sub">ASD</div>
-<div class="row">3,400 of 32,535 genotypes evidence a
-criterion at coverage; 1,200 at resolution. MGI curated list
-of 75.</div>
+<div class="row">3,400 of 32,535 at coverage;
+1,200 at resolution; MGI curated list of
+75.</div>
 <div class="row"><span class="chip zero">1 unreachable</span> <span class="chip ok">genotype rankings</span></div></a><a class="card" href="/disorder/schizophrenia">
 <h3>Schizophrenia</h3><div class="sub">SCZ</div>
-<div class="row">5,674 of 32,535 genotypes evidence a
-criterion at coverage; 1,418 at resolution. MGI curated list
-of 39.</div>
+<div class="row">5,674 of 32,535 at coverage;
+1,418 at resolution; MGI curated list of
+39.</div>
 <div class="row"><span class="chip zero">3 unreachable</span> <span class="chip ok">genotype rankings</span></div></a><a class="card" href="/disorder/intellectual-disability">
 <h3>Intellectual disability</h3><div class="sub">ID</div>
-<div class="row">2,750 of 32,535 genotypes evidence a
-criterion at coverage; 1,228 at resolution. MGI curated list
-of 80.</div>
+<div class="row">2,750 of 32,535 at coverage;
+1,228 at resolution; MGI curated list of
+80.</div>
 <div class="row"><span class="chip ok">genotype rankings</span></div></a><a class="card" href="/disorder/neurocognitive">
 <h3>Major neurocognitive disorder</h3><div class="sub">NCD</div>
-<div class="row">4,522 of 32,535 genotypes evidence a
-criterion at coverage; 1,384 at resolution. MGI curated list
-of 72.</div>
+<div class="row">4,522 of 32,535 at coverage;
+1,384 at resolution; MGI curated list of
+72.</div>
 <div class="row"><span class="chip ok">genotype rankings</span></div></a><a class="card" href="/disorder/depression">
 <h3>Major depressive disorder</h3><div class="sub">MDD</div>
-<div class="row">3,437 of 32,535 genotypes evidence a
-criterion at coverage; 1,401 at resolution. MGI curated list
-of 7.</div>
+<div class="row">3,437 of 32,535 at coverage;
+1,401 at resolution; MGI curated list of
+7.</div>
 <div class="row"><span class="chip zero">2 unreachable</span> <span class="chip struct">pilot</span> <span class="chip ok">genotype rankings</span></div></a><a class="card thin" href="/disorder/ocd">
 <h3>Obsessive-compulsive disorder</h3><div class="sub">OCD</div>
 <div class="row">7 of 11 screened
 symptom phenotypes carry a strict mouse pairing.</div>
-<div class="row"><span class="chip gap">criterion level only, no genotype
-rankings yet</span></div></a><a class="card thin" href="/disorder/ptsd">
+<div class="row"><span class="chip gap">criterion level only</span></div></a><a class="card thin" href="/disorder/ptsd">
 <h3>Posttraumatic stress disorder</h3><div class="sub">PTSD</div>
 <div class="row">20 of 27 screened
 symptom phenotypes carry a strict mouse pairing.</div>
-<div class="row"><span class="chip gap">criterion level only, no genotype
-rankings yet</span></div></a></div>
-<p class="small">Genotype rankings exist for five disorders: four properly
-powered runs (ASD, SCZ, ID, NCD) and one pilot (MDD, MGI curated list of 7).
-OCD and PTSD are criterion-level entries. We are working to expand the mappability catalogue.</p>
-<h2>How to read this site</h2>
-<p><b>Evidenced</b> means a genotype's curated MGI annotations include at least one mouse phenotype term admitted for the criterion. Click <span class="chip ok">evidenced</span> on any criterion row of a disorder page to see the admitted mouse (MP) terms and the human (HPO) anchors behind it.</p><p><b>Coverage</b> counts the genotypes that evidence a criterion. <b>Resolution</b> counts the subset whose match also survives a stricter specificity bar. They are different claims and are always shown together.</p><p><b>Curated</b> marks a genotype on the disorder model list curated by MGI (Mouse Genome Informatics), not by us. <b>Unreachable</b> marks a criterion with no admitted mouse term at all.</p><p class="small">Full definitions and a summary of the pipeline are on the <a href="/methods">Methods</a> page.</p>
-<p>Every number summarizes curated annotations, not experiments: a zero says
-the annotation record carries no admitted term, not that an assay was run and
-failed. Criterion labels are paraphrases written for this resource; no
-DSM-5-TR text is reproduced. Intellectual disability and major neurocognitive
-disorder share one genotype on their MGI curated lists; the curated lists
-themselves are pairwise disjoint.</p>
+<div class="row"><span class="chip gap">criterion level only</span></div></a></div>
+<p class="small">Five genotype runs: four properly powered (ASD, SCZ, ID,
+NCD) and one pilot (MDD, curated list of 7). OCD and PTSD are
+criterion-level entries.</p>
+<details class="sec"><summary><h2>How to read this site</h2></summary><div class="inner"><p><b>Evidenced</b>: the genotype's curated MGI annotations include a mouse term admitted for the criterion. Click <span class="chip ok">evidenced</span> on any criterion row to see the terms behind it.</p><p><b>Coverage</b>: genotypes evidencing a criterion. <b>Resolution</b>: the subset surviving a stricter specificity bar. Always shown together.</p><p><b>Curated</b>: on MGI's disorder model list (curated by MGI, not by us). <b>Unreachable</b>: a criterion with no admitted mouse term.</p><p class="small">Full definitions: <a href="/methods">Methods</a>.</p></div></details>
+<details class="sec"><summary><h2>Limitations and disclaimers</h2></summary><div class="inner"><p>Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line.</p><p>Face validity is evaluated per allele, not over an entire gene. Every answer on this site is keyed on the MGI genotype, and a gene search returns each allele separately.</p><p>Every number summarizes curated annotations, not experiments: whether an assay was ever run is outside this catalogue. Orderings hold within one criterion of one disorder and are not comparable across disorders.</p><p>Intellectual disability and major neurocognitive disorder share one genotype on their MGI curated lists; the curated lists themselves are pairwise disjoint.</p><p>We are working to expand the mappability catalogue.</p></div></details>
 <script>
 (function () {
   var idx = null, loading = false,
@@ -148,8 +132,8 @@ themselves are pairwise disjoint.</p>
     });
     var shown = hits.slice(0, 200);
     var note = "<p>" + shown.length + " allele(s) shown" +
-      (hits.length > shown.length ? " of " + hits.length + " matches (narrow the query for the rest)" : "") +
-      ". Answers are keyed on the allele: alleles of the same gene score independently, and often very differently.</p>";
+      (hits.length > shown.length ? " of " + hits.length + " (narrow the query for the rest)" : "") +
+      ". Alleles of the same gene score independently.</p>";
     return note +
       '<div class="tscroll"><table><thead><tr><th>MGI genotype</th><th>Gene</th>' +
       FULLD.map(function (d) { return "<th class=\"num\">" + d + " cov / res</th>"; }).join("") +
@@ -189,23 +173,26 @@ themselves are pairwise disjoint.</p>
 
 </main>
 <footer><div class="wrap">
-<p>Every number on this site re-derives from the run of record by
-<code>build.py</code> in the repository. Genotype run of record:
-<code>genotype_face_validity_seco_criterion_strictonly_prev25_span1_k4_a2floor_ncdB_constructfiltered.tsv</code>.
-Mouse phenotype vocabulary: Mammalian Phenotype Ontology. Human anchors: Human Phenotype Ontology.
-Human and mouse phenotype labels on this site are quoted from those two open
-ontologies, each shown with its term id; they are not quotations of any
-diagnostic manual.
-Criterion labels on this site are paraphrases; no DSM-5-TR text is reproduced.
-This resource makes no comparative claim against any other model-ranking method.</p>
-<p>Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line. We are working to expand the mappability catalogue.</p>
+<p>Every number re-derives from the run of record by <code>build.py</code>
+in the repository (run:
+<code>genotype_face_validity_seco_criterion_strictonly_prev25_span1_k4_a2floor_ncdB_constructfiltered.tsv</code>).
+Phenotype labels are quoted from the Mammalian Phenotype and Human Phenotype
+ontologies with their term ids. Criterion labels are paraphrases; no
+DSM-5-TR text is reproduced. No comparative claim is made against any other
+method.</p>
 </div></footer>
 <script>
 (function () {
   function openTarget() {
     if (!location.hash) return;
     var el = document.getElementById(location.hash.slice(1));
-    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+    if (!el) return;
+    var p = el;
+    while (p) {
+      if (p.tagName === "DETAILS") p.open = true;
+      p = p.parentElement;
+    }
+    el.scrollIntoView();
   }
   window.addEventListener("hashchange", openTarget);
   openTarget();

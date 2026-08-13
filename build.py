@@ -347,9 +347,36 @@ def build_disorder_json(rows, stats, admitted, mp_labels):
                 for r in ranked
             ]
 
+        # Overall best models: every genotype evidencing any criterion at
+        # coverage, ordered by criteria evidenced at coverage, then at
+        # resolution, curated first within ties. Example phenotypes = one
+        # admitted MP label per evidenced criterion, so a reader knows what
+        # to look for in the MGI record.
+        overall_pool = [r for r in by_disorder[d] if r["breadth"] > 0]
+        overall_pool.sort(key=lambda r: (
+            -r["breadth"], -r["depth"], -int(r["primary"]), r["id"]))
+        overall_top = []
+        for r in overall_pool[:DISPLAY_CAP]:
+            examples, seen = [], set()
+            for cid in r["bc"]:
+                terms = admitted.get(cid, [])
+                if terms and terms[0]["label"] not in seen:
+                    examples.append(terms[0]["label"])
+                    seen.add(terms[0]["label"])
+                if len(examples) == 3:
+                    break
+            overall_top.append({
+                "id": r["id"], "gene": r["gene"], "curated": r["primary"],
+                "breadth": r["breadth"], "depth": r["depth"],
+                "crits": [c.split(".", 1)[1] for c in r["bc"]],
+                "crits_res": [c.split(".", 1)[1] for c in r["dc"]],
+                "examples": examples,
+            })
+
         name, slug = DISORDER_META[d]
         data = {
             "disorder": d, "name": name, "slug": slug,
+            "overall": {"total": len(overall_pool), "top": overall_top},
             "pool": VERIFY["genotypes"],
             "coverage": len(stats["cov"][d]),
             "resolution": len(stats["res"][d]),

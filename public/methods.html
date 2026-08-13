@@ -29,23 +29,26 @@
 <p>Genotype run of record: <code>genotype_face_validity_seco_criterion_strictonly_prev25_span1_k4_a2floor_ncdB_constructfiltered.tsv</code>. Mouse phenotype vocabulary: Mammalian Phenotype Ontology. Human anchors: Human Phenotype Ontology. Phenotype labels are quoted from those two open ontologies with their term IDs. Criterion labels are paraphrases written for this resource; no DSM-5-TR text is reproduced. This resource makes no comparative claim against any other model-ranking method.</p>
 </main>
 <footer><div class="wrap">
-<p>Every number on this site re-derives from the run of record by
-<code>build.py</code> in the repository. Genotype run of record:
-<code>genotype_face_validity_seco_criterion_strictonly_prev25_span1_k4_a2floor_ncdB_constructfiltered.tsv</code>.
-Mouse phenotype vocabulary: Mammalian Phenotype Ontology. Human anchors: Human Phenotype Ontology.
-Human and mouse phenotype labels on this site are quoted from those two open
-ontologies, each shown with its term id; they are not quotations of any
-diagnostic manual.
-Criterion labels on this site are paraphrases; no DSM-5-TR text is reproduced.
-This resource makes no comparative claim against any other model-ranking method.</p>
-<p>Absence of an annotation is not absence of a phenotype: it can mean the catalogue of curated MGI annotations carries no admitted mouse term for the behavior, not that no mouse shows it. A low score is never evidence against a mouse line. We are working to expand the mappability catalogue.</p>
+<p>Every number re-derives from the run of record by <code>build.py</code>
+in the repository (run:
+<code>genotype_face_validity_seco_criterion_strictonly_prev25_span1_k4_a2floor_ncdB_constructfiltered.tsv</code>).
+Phenotype labels are quoted from the Mammalian Phenotype and Human Phenotype
+ontologies with their term ids. Criterion labels are paraphrases; no
+DSM-5-TR text is reproduced. No comparative claim is made against any other
+method.</p>
 </div></footer>
 <script>
 (function () {
   function openTarget() {
     if (!location.hash) return;
     var el = document.getElementById(location.hash.slice(1));
-    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+    if (!el) return;
+    var p = el;
+    while (p) {
+      if (p.tagName === "DETAILS") p.open = true;
+      p = p.parentElement;
+    }
+    el.scrollIntoView();
   }
   window.addEventListener("hashchange", openTarget);
   openTarget();
