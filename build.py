@@ -331,12 +331,18 @@ def build_disorder_json(rows, stats, admitted, mp_labels):
                 entry["gap_note"] = CURATION_GAPS[cid]
             crits.append(entry)
 
-            ranked = sorted(cov_g, key=lambda r: (-r["score"], r["id"]))
+            # The run of record's score column is unpopulated (verified:
+            # empty in all 162,675 rows), so no score is exported and no
+            # ordering claims one. Order = criteria evidenced at coverage,
+            # then at resolution, curated first within ties.
+            ranked = sorted(cov_g, key=lambda r: (
+                -r["breadth"], -r["depth"], -int(r["primary"]), r["id"]))
             rankings[cid] = [
                 {"id": r["id"], "gene": r["gene"],
-                 "score": round(r["score"], 4),
                  "curated": r["primary"],
                  "breadth": r["breadth"], "depth": r["depth"],
+                 "crits": [c.split(".", 1)[1] for c in r["bc"]],
+                 "crits_res": [c.split(".", 1)[1] for c in r["dc"]],
                  "at_resolution": r["id"] in res_ids}
                 for r in ranked
             ]

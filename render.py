@@ -100,6 +100,8 @@ SEARCH_JS = """<script>
       hint = out.innerHTML;
   var PAGES = __PAGES__;
   var FULLD = ["ASD", "SCZ", "ID", "NCD", "MDD"];
+  var BYABBR = {};
+  PAGES.forEach(function (p) { BYABBR[p.abbr] = p.url; });
   function pageHits(q) {
     var html = "", i, p, hit;
     for (i = 0; i < PAGES.length; i++) {
@@ -123,16 +125,18 @@ SEARCH_JS = """<script>
       var v = g.d[d];
       if (!v) return '<td class="num">0 / 0</td>';
       var cur = v[2] ? ' <span class="chip cur">curated</span>' : "";
-      return '<td class="num">' + v[0] + " / " + v[1] + cur + "</td>";
+      return '<td class="num"><a href="' + BYABBR[d] + '" title="Open the ' +
+        d + ' page">' + v[0] + " / " + v[1] + "</a>" + cur + "</td>";
     }).join("");
     return "<tr><td class=\\"mono\\"><a href=\\"https://www.informatics.jax.org/accession/"
       + g.id + "\\">" + g.id + "</a></td><td><i>" + g.gene + "</i></td>" + cells + "</tr>";
   }
   function genoHits(q) {
     var hits = [], i, g;
+    var qid = /^\\d+$/.test(q) ? "mgi:" + q : q;
     for (i = 0; i < idx.length; i++) {
       g = idx[i];
-      if (g.gene.toLowerCase() === q || g.id.toLowerCase() === q) hits.push(g);
+      if (g.gene.toLowerCase() === q || g.id.toLowerCase() === qid) hits.push(g);
     }
     if (!hits.length) {
       for (i = 0; i < idx.length && hits.length < 400; i++) {
@@ -160,6 +164,10 @@ SEARCH_JS = """<script>
   }
   function render() {
     var q = box.value.trim().toLowerCase();
+    try {
+      history.replaceState(null, "", q.length >= 2 ?
+        "?q=" + encodeURIComponent(box.value.trim()) : location.pathname);
+    } catch (e) {}
     if (q.length < 2) { out.innerHTML = hint; return; }
     var ph = pageHits(q);
     if (!idx) {
@@ -181,6 +189,8 @@ SEARCH_JS = """<script>
     out.innerHTML = ph + gh;
   }
   box.addEventListener("input", render);
+  var q0 = new URLSearchParams(location.search).get("q");
+  if (q0) { box.value = q0; render(); }
 })();
 </script>"""
 
@@ -205,19 +215,23 @@ body {{
   font: 16px/1.55 "Source Serif 4", Georgia, "Times New Roman", serif;
 }}
 a {{ color: var(--fv); }}
-code, .mono {{ font-family: "SF Mono", "Cascadia Code", Consolas, monospace; font-size: 0.86em; }}
+code, .mono {{ font-family: "SF Mono", "Cascadia Code", Consolas, monospace; font-size: 0.86em; overflow-wrap: anywhere; }}
+.tscroll {{ overflow-x: auto; }}
+.skip {{ position: absolute; left: -9999px; }}
+.skip:focus {{ position: static; display: inline-block; padding: 8px 12px; background: var(--fv); color: #fff; }}
 .wrap {{ max-width: 1060px; margin: 0 auto; padding: 0 20px; }}
 header.site {{ border-bottom: 3px solid var(--ink); background: var(--panel); }}
 header.site .wrap {{ display: flex; align-items: baseline; gap: 18px; padding: 14px 20px; flex-wrap: wrap; }}
 .brand {{ font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em; text-decoration: none; color: var(--ink); }}
 .brand b {{ color: var(--fv); }}
-nav.d a {{ text-decoration: none; color: var(--sec); margin-right: 10px; font-size: 0.92rem; }}
+nav.d {{ display: flex; flex-wrap: wrap; align-items: baseline; }}
+nav.d a {{ text-decoration: none; color: var(--sec); font-size: 0.92rem; padding: 10px 7px; }}
 nav.d a.on {{ color: var(--fv); font-weight: 700; border-bottom: 2px solid var(--fv); }}
 nav.d a.thin {{ color: var(--route); }}
 h1 {{ font-size: 1.7rem; margin: 26px 0 4px; }}
 h2 {{ font-size: 1.2rem; margin: 34px 0 10px; border-bottom: 1px solid var(--hair); padding-bottom: 5px; }}
 h3 {{ font-size: 1.02rem; margin: 20px 0 8px; }}
-.kicker {{ color: var(--sec); font-size: 0.92rem; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 26px; }}
+h1 .abbr {{ font-size: 1.05rem; color: var(--sec); font-weight: 400; letter-spacing: 0.04em; }}
 .lede {{ font-size: 1.04rem; color: var(--sec); max-width: 760px; }}
 .notice {{ border-left: 4px solid var(--fv); background: var(--fv-l); padding: 10px 14px; margin: 18px 0; font-size: 0.95rem; }}
 .notice.alert {{ border-color: var(--alert); background: var(--alert-l); }}
@@ -230,19 +244,24 @@ h3 {{ font-size: 1.02rem; margin: 20px 0 8px; }}
 table {{ border-collapse: collapse; width: 100%; background: var(--panel); font-size: 0.92rem; }}
 th {{ text-align: left; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sec); border-bottom: 2px solid var(--ink); padding: 7px 9px; }}
 td {{ border-bottom: 1px solid var(--flat); padding: 7px 9px; vertical-align: top; }}
-tr:hover td {{ background: var(--fv-l); }}
+tr:hover td, tr:focus-within td {{ background: var(--fv-l); }}
 .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
 .bar {{ height: 9px; border-radius: 4px; background: var(--fv-e); min-width: 2px; display: inline-block; vertical-align: middle; }}
 .bar.res {{ background: var(--fv); }}
 .barbox {{ width: 170px; }}
 .barrow {{ display: flex; align-items: center; gap: 6px; margin: 1px 0; }}
 .barrow .cap {{ font-size: 0.78rem; color: var(--sec); min-width: 86px; font-variant-numeric: tabular-nums; }}
-.chip {{ display: inline-block; border-radius: 4px; padding: 1px 8px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; }}
+.chip {{ display: inline-block; border-radius: 4px; padding: 3px 9px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; }}
 .chip.ok {{ background: var(--fv-l); color: var(--fv); }}
 .chip.zero {{ background: var(--alert-l); color: var(--alert); }}
 .chip.gap {{ background: var(--route-l); color: var(--route); }}
+.chip.cov {{ background: var(--panel); color: var(--fv); border: 1px solid var(--fv-e); }}
 .chip.struct {{ background: var(--flat); color: var(--sec); }}
 .chip.cur {{ background: var(--fv); color: var(--panel); }}
+a.chip {{ text-decoration: underline; text-underline-offset: 2px; }}
+a.chip:hover {{ filter: brightness(0.92); }}
+.crit-list {{ font-variant-numeric: tabular-nums; white-space: nowrap; }}
+.crit-list b {{ color: var(--fv); }}
 .mp {{ display: inline-block; background: var(--flat); border-radius: 4px; padding: 1px 7px; margin: 2px 3px 2px 0; font-size: 0.8rem; color: var(--sec); }}
 .mp b {{ color: var(--fv); font-weight: 600; }}
 details {{ background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; margin: 10px 0; }}
@@ -291,18 +310,31 @@ def nav(active=None):
             '<nav class="d">' + "".join(links) + "</nav></div></header>")
 
 
+FAVICON = ("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' "
+           "viewBox='0 0 16 16'><rect width='16' height='16' rx='3' "
+           "fill='%230f6470'/><text x='8' y='12' font-size='10' "
+           "font-family='Georgia' fill='white' text-anchor='middle'>M"
+           "</text></svg>")
+
+
 def page(title, body, active=None):
+    # Every table scrolls inside its own container on narrow screens
+    # instead of inflating the page width.
+    body = (body.replace("<table>", '<div class="tscroll"><table>')
+                .replace("</table>", "</table></div>"))
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
+<link rel="icon" href="{FAVICON}">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 {nav(active)}
-<main class="wrap">
+<main class="wrap" id="main">
 {body}
 </main>
 <footer><div class="wrap">
@@ -347,7 +379,7 @@ def render_full_disorder(d):
     zeros = [c for c in scored if c.get("zero_kind")]
     gaps = [c for c in scored if c.get("gap_note")]
 
-    body = [f'<p class="kicker">{d}</p><h1>{esc(name)}</h1>']
+    body = [f'<h1>{esc(name)} <span class="abbr">{d}</span></h1>']
     body.append(
         f'<p class="lede">Which criteria of {esc(name.lower())} can be '
         'modelled in a mouse at all, which MGI genotypes come closest to each '
@@ -412,7 +444,7 @@ def render_full_disorder(d):
             '<td class="num"></td>'
             '<td><span class="chip struct">structural criterion</span></td>'
             "</tr>")
-    body.append('<table><thead><tr><th></th><th>Criterion</th>'
+    body.append('<table><thead><tr><th>Code</th><th>Criterion</th>'
                 '<th>Genotypes, of 32,535</th><th>Curated models with it</th>'
                 '<th>Status</th></tr></thead><tbody>'
                 + "".join(rows) + "</tbody></table>")
@@ -446,10 +478,13 @@ def render_full_disorder(d):
     # drill-down
     body.append('<h2>Closest genotypes by criterion</h2>')
     body.append(f'<p class="small">Tables show the top {DISPLAY_CAP} genotypes '
-        'by score among those evidencing the criterion at coverage. The '
-        f'complete ranked list for every criterion is in <a href="/data/{d}.json">'
-        'the JSON export</a>. Rankings are keyed on genotype, never on gene: '
-        'face validity is evaluated per allele.</p>')
+        'among those evidencing the criterion at coverage, ordered by how '
+        'many criteria they evidence at coverage, then at resolution, with '
+        'curated models first within ties. The run of record carries no '
+        'aggregate score, so none is shown. The complete ordered list for '
+        f'every criterion is in <a href="/data/{d}.json">the JSON export</a>. '
+        'Rankings are keyed on genotype, never on gene: face validity is '
+        'evaluated per allele.</p>')
     for c in scored:
         if c["coverage"] == 0:
             continue
@@ -457,19 +492,22 @@ def render_full_disorder(d):
         shown = ranked[:DISPLAY_CAP]
         hidden = len(ranked) - len(shown)
         trs = []
-        for i, g in enumerate(shown, 1):
+        for g in shown:
             chips = []
             if g["curated"]:
                 chips.append('<span class="chip cur">curated</span>')
             chips.append('<span class="chip ok">resolution</span>'
                          if g["at_resolution"] else
-                         '<span class="chip gap">coverage only</span>')
+                         '<span class="chip cov">coverage only</span>')
+            res = set(g["crits_res"])
+            crit_list = " ".join(
+                f"<b>{esc(s)}</b>" if s in res else esc(s)
+                for s in g["crits"])
             trs.append("<tr>"
-                f'<td class="num">{i}</td>'
                 f'<td class="mono"><a href="https://www.informatics.jax.org/accession/{esc(g["id"])}">{esc(g["id"])}</a></td>'
                 f'<td><i>{esc(g["gene"])}</i></td>'
-                f'<td class="num">{g["score"]:.3f}</td>'
                 f'<td class="num">{g["breadth"]} / {g["depth"]}</td>'
+                f'<td class="crit-list">{crit_list}</td>'
                 f'<td>{" ".join(chips)}</td>'
                 "</tr>")
         mp = "".join(f'<span class="mp"><b>{esc(t["id"])}</b> {esc(t["label"])}</span>'
@@ -483,8 +521,9 @@ def render_full_disorder(d):
 <span class="small">({c["coverage"]:,} at coverage, {c["resolution"]:,} at resolution)</span></summary>
 <div class="inner">
 {note}
-<table><thead><tr><th>#</th><th>MGI genotype</th><th>Gene</th><th>Score</th>
-<th>Criteria evidenced (coverage / resolution)</th><th></th></tr></thead>
+<table><thead><tr><th>MGI genotype</th><th>Gene</th>
+<th>Criteria evidenced (coverage / resolution)</th>
+<th>Which criteria (bold also at resolution)</th><th>Status</th></tr></thead>
 <tbody>{"".join(trs)}</tbody></table>
 <h3>Admitted mouse terms carrying this criterion</h3>
 <p>{mp if mp else '<span class="small">none admitted</span>'}</p>
@@ -495,16 +534,16 @@ attribution lives in the MGI annotation record linked from each genotype.</p>
 <p>{anchors if anchors else '<span class="small">none</span>'}</p>
 </div></details>""")
 
-    # limitations
+    # limitations (the absence disclaimer is stated once prominently near
+    # the top of the page and again in the site-wide footer, not here)
     body.append('<h2>Limitations</h2>')
-    body.append("<p>" + esc(ABSENCE_NOTE) + "</p>")
     body.append("<p>" + esc(ALLELE_NOTE) + "</p>")
-    body.append('<p>Scores summarize curated annotations, not experiments. '
-        'A statement that a genotype does not evidence a criterion means the '
-        'annotation record carries no admitted term for it; whether the assay '
-        'was ever run is outside this catalogue. Rankings order genotypes '
-        'within one criterion of one disorder and are not comparable across '
-        'disorders.</p>')
+    body.append('<p>Every number summarizes curated annotations, not '
+        'experiments. A statement that a genotype does not evidence a '
+        'criterion means the annotation record carries no admitted term for '
+        'it; whether the assay was ever run is outside this catalogue. '
+        'Orderings hold within one criterion of one disorder and are not '
+        'comparable across disorders.</p>')
 
     (PUB / "disorder").mkdir(exist_ok=True)
     (PUB / "disorder" / f"{slug}.html").write_text(
@@ -515,7 +554,7 @@ attribution lives in the MGI annotation record linked from each genotype.</p>
 def render_criterion_only(d):
     data = json.loads((DATA / f"{d}.json").read_text())
     name, slug = data["name"], data["slug"]
-    body = [f'<p class="kicker">{d}</p><h1>{esc(name)}</h1>']
+    body = [f'<h1>{esc(name)} <span class="abbr">{d}</span></h1>']
     body.append('<div class="notice route"><b>Criterion-level entry only.</b> '
         f'{d} has been mapped at the criterion level: which symptom '
         'phenotypes have an admissible mouse analog in principle. No genotype '
@@ -625,7 +664,7 @@ def render_index():
                         if c["kind"] == "scored" and c.get("zero_kind"))
             zline = (f'<span class="chip zero">{zeros} unreachable</span> '
                      if zeros else "")
-            pilot = ('<span class="chip gap">pilot</span> ' if d == "MDD" else "")
+            pilot = ('<span class="chip struct">pilot</span> ' if d == "MDD" else "")
             cards.append(f"""<a class="card" href="/disorder/{data["slug"]}">
 <h3>{esc(data["name"])}</h3><div class="sub">{d}</div>
 <div class="row">{data["coverage"]:,} of {data["pool"]:,} genotypes evidence a
@@ -647,11 +686,12 @@ rankings yet</span></div></a>""")
     body = [f"""
 <h1>Which parts of a DSM-5 diagnosis can a mouse model?</h1>
 <input class="search" id="q" type="search"
- placeholder="Search a gene (Pten), an MGI genotype ID, or a disorder (schizophrenia)"
- autocomplete="off" autofocus>
-<div id="searchout" class="small">Searches the 32,535 scored MGI genotypes by
-gene symbol or genotype ID, and the seven disorders by name. The genotype
-index (about 3 MB) loads on first use.</div>
+ placeholder="Gene (Pten), MGI ID, or disorder"
+ aria-label="Search genes, MGI genotype IDs, or disorders"
+ autocomplete="off">
+<div id="searchout" class="small" role="status" aria-live="polite">Searches
+the 32,535 scored MGI genotypes by gene symbol or genotype ID, and the seven
+disorders by name. The genotype index (about 3 MB) loads on first use.</div>
 <p class="small">{ALLELE_NOTE} {EXPAND_NOTE}</p>
 <p class="lede">Mouse models of psychiatric disorder at times fail to
 translate to humans, in part because their scopes of inference were never
@@ -665,19 +705,23 @@ care about, and what limitation attaches to each answer. A scope statement,
 not a leaderboard: this site makes no comparative claim against any other
 method.</p>
 <div class="notice">{ABSENCE_NOTE}</div>
-<h2>How to read this site</h2>
-{howto_block("full")}
-<p>Scores summarize curated annotations, not experiments: a zero says the
-annotation record carries no admitted term, not that an assay was run and
-failed. Criterion labels are paraphrases written for this resource; no
-DSM-5-TR text is reproduced. Intellectual disability and major neurocognitive
-disorder share one genotype on their MGI curated lists; the curated lists
-themselves are pairwise disjoint.</p>
 <h2>Disorders</h2>
+<p class="small"><b>Coverage</b>: a genotype carries an admitted mouse term
+for a criterion. <b>Resolution</b>: the match also survives a stricter bar.
+Full definitions under How to read, below, and on
+<a href="/methods">Methods</a>.</p>
 <div class="cards">{"".join(cards)}</div>
 <p class="small">Genotype rankings exist for five disorders: four properly
 powered runs (ASD, SCZ, ID, NCD) and one pilot (MDD, MGI curated list of 7).
 OCD and PTSD are criterion-level entries. {EXPAND_NOTE}</p>
+<h2>How to read this site</h2>
+{howto_block("full")}
+<p>Every number summarizes curated annotations, not experiments: a zero says
+the annotation record carries no admitted term, not that an assay was run and
+failed. Criterion labels are paraphrases written for this resource; no
+DSM-5-TR text is reproduced. Intellectual disability and major neurocognitive
+disorder share one genotype on their MGI curated lists; the curated lists
+themselves are pairwise disjoint.</p>
 {SEARCH_JS.replace("__PAGES__", json.dumps(pages))}
 """]
     (PUB / "index.html").write_text(page(
@@ -687,7 +731,7 @@ OCD and PTSD are criterion-level entries. {EXPAND_NOTE}</p>
 
 
 def render_methods():
-    body = ['<p class="kicker">Methods</p><h1>Methods in brief</h1>']
+    body = ['<h1>Methods in brief</h1>']
     body.append('<p class="lede">What each term on this site claims, and how '
         'every number is produced. Every number re-derives from the run of '
         'record by <code>build.py</code> in the repository.</p>')
@@ -709,10 +753,15 @@ def render_methods():
     body.append('<p><b>Coverage</b> counts genotypes with at least one '
         'admitted term for the criterion. <b>Resolution</b> counts the '
         'subset whose match also survives a stricter specificity bar. No '
-        'ranking is shown without its resolution. A genotype\'s score for a '
-        'criterion summarizes the breadth and depth of its admitted '
-        'annotations. Rankings order genotypes within one criterion of one '
-        'disorder and are not comparable across disorders.</p>')
+        'ranking is shown without its resolution. Coverage and coverage at '
+        'resolution are the face-validity readout of this catalogue; no '
+        'aggregate score is shown, because the run of record carries none. '
+        'Tables order genotypes by criteria evidenced at coverage, then at '
+        'resolution, with curated models first within ties. If an aggregate '
+        'score is added later it will be defined explicitly on this page; '
+        'such a score would summarize discrimination, not face validity. '
+        'Orderings hold within one criterion of one disorder and are not '
+        'comparable across disorders.</p>')
 
     body.append('<h2>What curated means</h2>')
     body.append('<p>The <span class="chip cur">curated</span> chip marks a '

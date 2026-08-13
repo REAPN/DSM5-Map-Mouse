@@ -12,19 +12,23 @@ body {
   font: 16px/1.55 "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 a { color: var(--fv); }
-code, .mono { font-family: "SF Mono", "Cascadia Code", Consolas, monospace; font-size: 0.86em; }
+code, .mono { font-family: "SF Mono", "Cascadia Code", Consolas, monospace; font-size: 0.86em; overflow-wrap: anywhere; }
+.tscroll { overflow-x: auto; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { position: static; display: inline-block; padding: 8px 12px; background: var(--fv); color: #fff; }
 .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
 header.site { border-bottom: 3px solid var(--ink); background: var(--panel); }
 header.site .wrap { display: flex; align-items: baseline; gap: 18px; padding: 14px 20px; flex-wrap: wrap; }
 .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.02em; text-decoration: none; color: var(--ink); }
 .brand b { color: var(--fv); }
-nav.d a { text-decoration: none; color: var(--sec); margin-right: 10px; font-size: 0.92rem; }
+nav.d { display: flex; flex-wrap: wrap; align-items: baseline; }
+nav.d a { text-decoration: none; color: var(--sec); font-size: 0.92rem; padding: 10px 7px; }
 nav.d a.on { color: var(--fv); font-weight: 700; border-bottom: 2px solid var(--fv); }
 nav.d a.thin { color: var(--route); }
 h1 { font-size: 1.7rem; margin: 26px 0 4px; }
 h2 { font-size: 1.2rem; margin: 34px 0 10px; border-bottom: 1px solid var(--hair); padding-bottom: 5px; }
 h3 { font-size: 1.02rem; margin: 20px 0 8px; }
-.kicker { color: var(--sec); font-size: 0.92rem; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 26px; }
+h1 .abbr { font-size: 1.05rem; color: var(--sec); font-weight: 400; letter-spacing: 0.04em; }
 .lede { font-size: 1.04rem; color: var(--sec); max-width: 760px; }
 .notice { border-left: 4px solid var(--fv); background: var(--fv-l); padding: 10px 14px; margin: 18px 0; font-size: 0.95rem; }
 .notice.alert { border-color: var(--alert); background: var(--alert-l); }
@@ -37,19 +41,24 @@ h3 { font-size: 1.02rem; margin: 20px 0 8px; }
 table { border-collapse: collapse; width: 100%; background: var(--panel); font-size: 0.92rem; }
 th { text-align: left; font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sec); border-bottom: 2px solid var(--ink); padding: 7px 9px; }
 td { border-bottom: 1px solid var(--flat); padding: 7px 9px; vertical-align: top; }
-tr:hover td { background: var(--fv-l); }
+tr:hover td, tr:focus-within td { background: var(--fv-l); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .bar { height: 9px; border-radius: 4px; background: var(--fv-e); min-width: 2px; display: inline-block; vertical-align: middle; }
 .bar.res { background: var(--fv); }
 .barbox { width: 170px; }
 .barrow { display: flex; align-items: center; gap: 6px; margin: 1px 0; }
 .barrow .cap { font-size: 0.78rem; color: var(--sec); min-width: 86px; font-variant-numeric: tabular-nums; }
-.chip { display: inline-block; border-radius: 4px; padding: 1px 8px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; }
+.chip { display: inline-block; border-radius: 4px; padding: 3px 9px; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; }
 .chip.ok { background: var(--fv-l); color: var(--fv); }
 .chip.zero { background: var(--alert-l); color: var(--alert); }
 .chip.gap { background: var(--route-l); color: var(--route); }
+.chip.cov { background: var(--panel); color: var(--fv); border: 1px solid var(--fv-e); }
 .chip.struct { background: var(--flat); color: var(--sec); }
 .chip.cur { background: var(--fv); color: var(--panel); }
+a.chip { text-decoration: underline; text-underline-offset: 2px; }
+a.chip:hover { filter: brightness(0.92); }
+.crit-list { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.crit-list b { color: var(--fv); }
 .mp { display: inline-block; background: var(--flat); border-radius: 4px; padding: 1px 7px; margin: 2px 3px 2px 0; font-size: 0.8rem; color: var(--sec); }
 .mp b { color: var(--fv); font-weight: 600; }
 details { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; margin: 10px 0; }

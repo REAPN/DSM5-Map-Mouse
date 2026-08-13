@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Methods | DSM-5 Mouse Map</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230f6470'/><text x='8' y='12' font-size='10' font-family='Georgia' fill='white' text-anchor='middle'>M</text></svg>">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/">DSM-5 <b>Mouse Map</b><span class="small"> mappability catalogue</span></a><nav class="d"><a href="/" class="">Overview</a><a href="/disorder/autism" class="">ASD</a><a href="/disorder/schizophrenia" class="">SCZ</a><a href="/disorder/intellectual-disability" class="">ID</a><a href="/disorder/neurocognitive" class="">NCD</a><a href="/disorder/depression" class="">MDD</a><a href="/disorder/ocd" class="thin">OCD</a><a href="/disorder/ptsd" class="thin">PTSD</a><a href="/methods" class="on">Methods</a></nav></div></header>
-<main class="wrap">
-<p class="kicker">Methods</p><h1>Methods in brief</h1>
+<main class="wrap" id="main">
+<h1>Methods in brief</h1>
 <p class="lede">What each term on this site claims, and how every number is produced. Every number re-derives from the run of record by <code>build.py</code> in the repository.</p>
 <h2>What counts as evidence</h2>
 <p>Evidence on this site is curated annotation, never a new experiment. MGI (Mouse Genome Informatics) curates phenotype annotations for mouse genotypes using the Mammalian Phenotype (MP) Ontology. A genotype <b>evidences</b> a criterion when its annotation record includes at least one MP term admitted for that criterion, or an admitted descendant of one.</p>
 <p>Which MP terms are admitted for a criterion is fixed before any genotype is scored. Each criterion is anchored to human phenotype (HPO) terms, each anchor is paired to candidate mouse terms, and only pairings that pass a strict eligibility bar are admitted. Every disorder page lists the admitted MP terms and HPO anchors under each criterion: click <span class="chip ok">evidenced</span> on a criterion row.</p>
-<p><b>Coverage</b> counts genotypes with at least one admitted term for the criterion. <b>Resolution</b> counts the subset whose match also survives a stricter specificity bar. No ranking is shown without its resolution. A genotype's score for a criterion summarizes the breadth and depth of its admitted annotations. Rankings order genotypes within one criterion of one disorder and are not comparable across disorders.</p>
+<p><b>Coverage</b> counts genotypes with at least one admitted term for the criterion. <b>Resolution</b> counts the subset whose match also survives a stricter specificity bar. No ranking is shown without its resolution. Coverage and coverage at resolution are the face-validity readout of this catalogue; no aggregate score is shown, because the run of record carries none. Tables order genotypes by criteria evidenced at coverage, then at resolution, with curated models first within ties. If an aggregate score is added later it will be defined explicitly on this page; such a score would summarize discrimination, not face validity. Orderings hold within one criterion of one disorder and are not comparable across disorders.</p>
 <h2>What curated means</h2>
 <p>The <span class="chip cur">curated</span> chip marks a genotype on the disorder model list curated by MGI. We did not curate these lists and make no claim beyond quoting them.</p>
 <h2>The runs</h2>
