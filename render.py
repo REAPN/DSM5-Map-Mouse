@@ -87,6 +87,10 @@ def disclaimer_block(extra=""):
         'whether an assay was ever run is outside this catalogue. Orderings '
         'hold within one criterion of one disorder and are not comparable '
         'across disorders.</p>'
+        '<p>Only core symptom criteria are gauged. Structural requirements '
+        '(onset, duration, impairment, exclusion) and construct-level '
+        'considerations are not scored: many genetic models do not model '
+        'them by default.</p>'
         f'{extra}'
         f'<p>{EXPAND_NOTE}</p>'
         '</div></details>')
@@ -400,6 +404,7 @@ def render_full_disorder(d):
     scored = [c for c in data["criteria"] if c["kind"] == "scored"]
     structural = [c for c in data["criteria"] if c["kind"] == "structural"]
     maxcov = max([c["coverage"] for c in scored] + [1])
+    n_scored = len(scored)
 
     zeros = [c for c in scored if c.get("zero_kind")]
     gaps = [c for c in scored if c.get("gap_note")]
@@ -501,7 +506,7 @@ def render_full_disorder(d):
         otrs.append("<tr>"
             f'<td class="mono"><a href="https://www.informatics.jax.org/accession/{esc(g["id"])}">{esc(g["id"])}</a></td>'
             f'<td><i>{esc(g["gene"])}</i></td>'
-            f'<td class="num">{g["breadth"]} / {g["depth"]}</td>'
+            f'<td class="num">{g["breadth"]} of {n_scored}</td>'
             f'<td class="crit-list">{crit_list}</td>'
             f'<td>{ex}</td>'
             f'<td>{" ".join(chips)}</td>'
@@ -514,7 +519,7 @@ def render_full_disorder(d):
         'at coverage, coverage at resolution, and MGI declared disorder '
         'model.</p>'
         '<table><thead><tr><th>MGI genotype</th><th>Gene</th>'
-        '<th>Criteria (cov / res)</th>'
+        '<th>Criteria evidenced</th>'
         '<th>Which criteria (bold at resolution)</th>'
         '<th>Example phenotypes</th><th>Status</th></tr></thead>'
         f'<tbody>{"".join(otrs)}</tbody></table>'
@@ -546,7 +551,7 @@ def render_full_disorder(d):
             trs.append("<tr>"
                 f'<td class="mono"><a href="https://www.informatics.jax.org/accession/{esc(g["id"])}">{esc(g["id"])}</a></td>'
                 f'<td><i>{esc(g["gene"])}</i></td>'
-                f'<td class="num">{g["breadth"]} / {g["depth"]}</td>'
+                f'<td class="num">{g["breadth"]} of {n_scored}</td>'
                 f'<td class="crit-list">{crit_list}</td>'
                 f'<td>{" ".join(chips)}</td>'
                 "</tr>")
@@ -571,7 +576,7 @@ def render_full_disorder(d):
 {look_line}
 {note}
 <table><thead><tr><th>MGI genotype</th><th>Gene</th>
-<th>Criteria (cov / res)</th>
+<th>Criteria evidenced</th>
 <th>Which criteria (bold at resolution)</th><th>Status</th></tr></thead>
 <tbody>{"".join(trs)}</tbody></table>
 <details class="sub"><summary>All admitted mouse terms and human anchors</summary>
